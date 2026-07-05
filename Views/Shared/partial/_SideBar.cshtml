@@ -1,0 +1,79 @@
+@model List<string>
+<div class="colorPrim d-flex flex-column flex-shrink-0 p-3 vh-100 position-sticky top-0"
+     style="width:280px;">
+        <span class="fs-4 fw-bold">Archive system</span>
+    <hr>
+    <ul class="nav nav-pills flex-column mb-auto">
+        <li class="nav-item mb-1">
+            <a href="#" class="nav-link active">
+                <i class="bi bi-house-door me-2"></i>
+                Home
+            </a>
+        </li>
+        <li class="mb-1">
+            <a class="nav-link text-white d-flex justify-content-between align-items-center"
+               data-bs-toggle="collapse"
+               href="#documents"
+               role="button"
+               aria-expanded="false"
+               aria-controls="documents">
+                <span>
+                    <i class="bi bi-folder2-open me-2"></i>
+                    Documents
+                </span>
+                <i class="bi bi-chevron-down"></i>
+            </a>
+            <div class="collapse" id="documents">
+                <ul class="btn-toggle-nav list-unstyled fw-normal small ps-4">
+                    <li>
+                        <a href="#" class="nav-link text-white">
+                            <i class="bi bi-file-earmark me-2"></i>
+                            Files
+                        </a>
+                    </li>
+                    <li>
+                        <a href="#" class="nav-link text-white">
+                            <i class="bi bi-folder me-2"></i>
+                            Folders
+                        </a>
+                    </li>
+
+                </ul>
+            </div>
+        </li>
+        <li class="mb-1">
+            <a href="#" class="nav-link text-white">
+                <i class="bi bi-people me-2"></i>
+                Users
+            </a>
+        </li>
+        <li class="mb-1">
+            <a href="#" class="nav-link text-white">
+                <i class="bi bi-gear me-2"></i>
+                Settings
+            </a>
+        </li>
+    </ul>
+    <hr>
+    <div class="dropdown">
+        <a href="#"
+           class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
+           data-bs-toggle="dropdown">
+
+            <img src="https://github.com/mdo.png"
+                 width="32"
+                 height="32"
+                 class="rounded-circle me-2">
+
+            <strong>Tareq</strong>
+
+        </a>
+
+        <ul class="dropdown-menu dropdown-menu-dark shadow">
+            <li><a class="dropdown-item" href="#">Profile</a></li>
+            <li><a class="dropdown-item" href="#">Settings</a></li>
+            <li><hr class="dropdown-divider"></li>
+            <li><a class="dropdown-item" href="#">Logout</a></li>
+        </ul>
+    </div>
+</div>

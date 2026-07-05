@@ -1,0 +1,232 @@
+@* <nav class="colorPrim navbar navbar-expand-sm navbar-toggleable-sm border-bottom box-shadow">
+    <div class="container-fluid">
+        <!-- Logo -->
+        <a class="navbar-brand" href="@Url.Action("Index", "Home")">
+            <img src="~/images/logo.png" alt="GS1" width="75" height="50" />
+        </a>
+
+        <!-- زر القائمة للشاشات الصغيرة -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+            <!-- الأيقونات (جهة اليمين) -->
+            <ul class="navbar-nav me-auto align-items-center" style="font-size: 20px;">
+                <li class="nav-item">
+                    <a class="nav-link" href="#" title="Add New Folder">
+                        <i class="fas fa-folder-plus" style="color: #28a745;"></i>
+                    </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="#" title="Upload File">
+                        <i class="fas fa-cloud-upload-alt" style="color: #007bff;"></i>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#" title="Delete Selected">
+                        <i class="fas fa-trash text-danger"></i>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- شريط البحث في النص -->
+            <form class="d-flex mx-auto" role="search" style="flex: 0 0 40%;">
+                <input class="form-control me-2" type="search" placeholder="Search for files..." aria-label="Search" />
+                <button class="btn btn-outline-light" type="submit">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+
+            <!-- أزرار Dark Mode + اللغة (جهة اليسار) -->
+            <ul class="navbar-nav ms-auto align-items-center">
+                <!-- زر Dark Mode -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#" title="Toggle Dark Mode" id="themeIcon" onclick="toggleDarkMode()">
+                        <i class="fas fa-moon" id="darkModeIcon" style="font-size: 24px;"></i>
+                    </a>
+                </li>
+
+                <!-- زر اللغة -->
+                @* <li class="nav-item">
+                    <a class="nav-link" href="#" title="Change Language" onclick="toggleLanguage()">
+                        <i class="fas fa-globe" style="font-size: 24px; color: #17a2b8;"></i>
+                    </a>
+                </li> 
+            </ul>
+        </div>
+    </div>
+</nav>
+
+ <script>
+// دالة تبديل الوضع الليلي
+function toggleDarkMode() {
+    // تبديل الكلاس على الـ body
+    document.body.classList.toggle('dark-mode');
+    
+    // تغيير الأيقونة بين القمر والشمس
+    const icon = document.getElementById("themeIcon");
+
+icon.classList.add("icon-animate");
+
+setTimeout(() => {
+    if (document.body.classList.contains('dark-mode')) {
+        icon.className = 'fas fa-sun icon-animate';
+        icon.style.color = '#ffc107';
+    } else {
+        icon.className = 'fas fa-moon icon-animate';
+        icon.style.color = '#6c757d';
+    }
+}, 150);
+
+// إزالة الكلاس بعد انتهاء الأنيميشن
+setTimeout(() => {
+    icon.classList.remove("icon-animate");
+}, 400);
+
+    
+}
+
+// تحميل الحالة المخزنة عند تحميل الصفحة
+document.addEventListener('DOMContentLoaded', function() {
+    const icon = document.querySelector('#darkModeIcon');
+    
+    // التحقق من التخزين المحلي
+    if (localStorage.getItem('darkMode') === 'enabled') {
+        document.body.classList.add('dark-mode');
+        if (icon) {
+            icon.className = 'fas fa-sun';
+            icon.style.color = '#ffc107';
+        }
+    } else {
+        // التأكد من أن الأيقونة قمر في البداية
+        if (icon) {
+            icon.className = 'fas fa-moon';
+            icon.style.color = '#ffc107';
+        }
+    }
+});
+
+</script>  *@
+
+
+
+<!-- Navbar -->
+<nav class="navbar navbar-expand-lg border-bottom shadow-sm px-4 colorPrim">
+    <div class="container-fluid">
+
+        <a class="navbar-brand" href="@Url.Action("Index", "Home")">
+            <img src="~/images/logo.png" alt="GS1" width="75" height="50" />
+        </a>
+
+        <!-- زر القائمة للشاشات الصغيرة -->
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+
+        <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+            <!-- الأيقونات (جهة اليمين) -->
+            <ul class="navbar-nav me-auto align-items-center" style="font-size: 20px;">
+                <li class="nav-item">
+                    <a class="nav-link" href="#" title="Add New Folder">
+                        <i class="fas fa-folder-plus" style="color: #28a745;"></i>
+                    </a>
+                </li>
+                
+                <li class="nav-item">
+                    <a class="nav-link" href="#" title="Upload File">
+                        <i class="fas fa-cloud-upload-alt" style="color: #007bff;"></i>
+                    </a>
+                </li>
+
+                <li class="nav-item">
+                    <a class="nav-link" href="#" title="Delete Selected">
+                        <i class="fas fa-trash text-danger"></i>
+                    </a>
+                </li>
+            </ul>
+
+            <!-- شريط البحث في النص -->
+            <form class="d-flex mx-auto" role="search" style="flex: 0 0 40%;">
+                <input class="form-control me-2" type="search" placeholder="Search for files..." aria-label="Search" />
+                <button class="btn btn-outline-light" type="submit">
+                    <i class="fas fa-search"></i>
+                </button>
+            </form>
+
+            <!-- أزرار Dark Mode + اللغة (جهة اليسار) -->
+            <ul class="navbar-nav ms-auto align-items-center">
+                <!-- زر Dark Mode -->
+                <li class="nav-item">
+                    <a class="nav-link" href="#" title="Toggle Dark Mode" id="themeIcon" onclick="toggleDarkMode()">
+                        <i class="fas fa-moon" id="darkModeIcon" style="font-size: 24px;"></i>
+                    </a>
+                </li>
+
+                <!-- زر اللغة -->
+                @* <li class="nav-item">
+                    <a class="nav-link" href="#" title="Change Language" onclick="toggleLanguage()">
+                        <i class="fas fa-globe" style="font-size: 24px; color: #17a2b8;"></i>
+                    </a>
+                </li> *@
+            </ul>
+        </div>
+
+    </div>
+</nav>
+
+<script>
+    // دالة تبديل الوضع الليلي
+    function toggleDarkMode() {
+        // تبديل الكلاس على الـ body
+        document.body.classList.toggle('dark-mode');
+
+        // تغيير الأيقونة بين القمر والشمس
+        const icon = document.getElementById("themeIcon");
+
+    icon.classList.add("icon-animate");
+
+    setTimeout(() => {
+        if (document.body.classList.contains('dark-mode')) {
+            icon.className = 'fas fa-sun icon-animate';
+            icon.style.color = '#ffc107';
+        } else {
+            icon.className = 'fas fa-moon icon-animate';
+            icon.style.color = '#6c757d';
+        }
+    }, 150);
+
+    // إزالة الكلاس بعد انتهاء الأنيميشن
+    setTimeout(() => {
+        icon.classList.remove("icon-animate");
+    }, 400);
+
+
+    }
+
+    // تحميل الحالة المخزنة عند تحميل الصفحة
+    document.addEventListener('DOMContentLoaded', function() {
+        const icon = document.querySelector('#darkModeIcon');
+
+        // التحقق من التخزين المحلي
+        if (localStorage.getItem('darkMode') === 'enabled') {
+            document.body.classList.add('dark-mode');
+            if (icon) {
+                icon.className = 'fas fa-sun';
+                icon.style.color = '#ffc107';
+            }
+        } else {
+            // التأكد من أن الأيقونة قمر في البداية
+            if (icon) {
+                icon.className = 'fas fa-moon';
+                icon.style.color = '#ffc107';
+            }
+        }
+    });
+
+</script>  
+<!-- end navbar -->
