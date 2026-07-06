@@ -27,16 +27,16 @@
                 </li>
                 
                 <li class="nav-item">
-                    <a class="nav-link" href="#" title="Upload File">
+                    <a class="nav-link" href="#" title="Upload File" onclick="createFile()">
                         <i class="fas fa-cloud-upload-alt" style="color: #007bff;"></i>
                     </a>
                 </li>
 
-                <li class="nav-item">
+                @* <li class="nav-item">
                     <a class="nav-link" href="#" title="Delete Selected">
                         <i class="fas fa-trash text-danger"></i>
                     </a>
-                </li>
+                </li> *@
             </ul>
 
             <!-- شريط البحث في النص -->
@@ -115,46 +115,40 @@
         }
     });
 
-    // sweet alert
-        function createFolder() {
-        Swal.fire({
-            imageUrl: '/gif/folder.gif',
-            imageWidth: 120,
-            imageHeight: 120,
-            title: 'Create Folder',
-            input: 'text',
-            inputPlaceholder: 'Enter folder name',
-            showCancelButton: true,
-            confirmButtonText: 'Create',
-            cancelButtonText: 'Cancel',
-            confirmButtonColor: '#198754',
-            cancelButtonColor: '#dc3545',
-            customClass: {
-        popup: 'mySwal'
-    },
-            inputValidator: (value) => {
-                if (!value) {
-                    return 'Please enter a folder name!';
-                }
-            }
-        }).then((result) => {
+    function createFolder(){
+        fetch('/Item/GetParents')
+            .then(res => res.json())
+            .then(data => {
 
-            if (result.isConfirmed) {
+                let options = data.map(x =>
+                    `<option value="${x.id}">${x.name}</option>`
+                ).join('');
 
-                const form = document.createElement("form");
-                form.method = "POST";
-                form.action = "/Item/CreateFolder";
+                showInputSwal({
+                    title: "Create File",
+                    imageUrl: "/gif/folder.gif",
+                    action: "/Item/CreateFolder",
+                    parentOptions: options
+                });
+            });
+    }
 
-                const input = document.createElement("input");
-                input.type = "hidden";
-                input.name = "folderName";
-                input.value = result.value;
+        function createFile() {
 
-                form.appendChild(input);
-                document.body.appendChild(form);
-                form.submit();
-            }
+        fetch('/Item/GetParents')
+            .then(res => res.json())
+            .then(data => {
 
-        });
+                let options = data.map(x =>
+                    `<option value="${x.id}">${x.name}</option>`
+                ).join('');
+
+                showInputSwal({
+                    title: "Create File",
+                    imageUrl: "/gif/files.gif",
+                    action: "/Item/CreateFolder",
+                    parentOptions: options
+                });
+            });
     }
 </script>

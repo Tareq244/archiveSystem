@@ -12,21 +12,53 @@ namespace archiveSystem.Controllers
     {
         #region properties
         private readonly IWebHostEnvironment _webHostEnvironment;
+        private readonly ApplicationDbContext _context;
         #endregion
 
         #region constructors
-        public ItemController(IWebHostEnvironment webHostEnvironment)
+        public ItemController(IWebHostEnvironment webHostEnvironment, ApplicationDbContext context)
         {
+            _context = context;
             _webHostEnvironment = webHostEnvironment;
         }
         #endregion
 
         #region CreateFolder
-        public IActionResult CreateFolder()
+        public IActionResult CreateFolder(string folderName , int parentId)
         {
-            string result = FolderHelper.CreateFolder(_webHostEnvironment, "Uploads");
+            string result = FolderHelper.CreateFolder(_webHostEnvironment, folderName);
             ViewBag.Message = result;
-            return View();
+
+            var folder = new Attachment
+            {
+                Name = folderName,
+                ParentId = parentId,   // null = root
+                TypeId = 1,            // Folder
+                CreatedAt = DateTime.UtcNow,
+                FilePath = Path.Combine("Uploads", folderName),
+            };
+
+            _context.Attachments.Add(folder);
+            _context.SaveChanges();
+
+            return RedirectToAction("Index","Home", new { parentId });
+        }
+        #endregion
+
+        #region getParent
+        [HttpGet]
+        public IActionResult GetParents()
+        {
+            var parents = _context.Attachments
+                .Where(x => x.TypeId == 1 && !x.IsDeleted)
+                .Select(x => new
+                {
+                    id = x.AttachmentId,
+                    name = x.Name
+                })
+                .ToList();
+
+            return Json(parents);
         }
         #endregion
 

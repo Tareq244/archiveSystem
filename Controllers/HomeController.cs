@@ -1,22 +1,45 @@
-using System.Diagnostics;
 using archiveSystem.Models;
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.AspNetCore.Mvc.Rendering;
+using System.Diagnostics;
 
 namespace archiveSystem.Controllers
 {
     public class HomeController : Controller
     {
+        #region properties
         private readonly ILogger<HomeController> _logger;
+        private readonly ApplicationDbContext _context;
+        #endregion
 
-        public HomeController(ILogger<HomeController> logger)
+        #region constructors
+        public HomeController(ILogger<HomeController> logger, ApplicationDbContext context)
         {
             _logger = logger;
+            _context = context;
         }
+        #endregion
 
-        public IActionResult Index()
+        #region views
+        public IActionResult Index(int parentId)
         {
-            return View();
+            var folders = _context.Attachments.Where(x => x.ParentId == parentId && x.TypeId == 1 && !x.IsDeleted)
+        .ToList();
+
+            ViewBag.ParentId = parentId;
+
+            ViewBag.Parents = _context.Attachments
+    .Where(x => x.TypeId == 1)
+    .Select(x => new SelectListItem
+    {
+        Value = x.AttachmentId.ToString(),
+        Text = x.Name
+    })
+    .ToList();
+
+            return View(folders);
         }
+        #endregion
 
         public IActionResult Privacy()
         {
