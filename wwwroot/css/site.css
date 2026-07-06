@@ -41,7 +41,12 @@ body{
   background-color: var(--seconde-bg);
   color: var(--body-text);
 }
-
+.mySwal {
+    background-color: var(--seconde-bg);
+    color: var(--body-text);
+    border: 3px solid var(--seconde-bg);
+    border-radius: 20px;
+}
 .colorPrim {
   background-color: var(--primary-bg);
   color: var(--primary-text);
