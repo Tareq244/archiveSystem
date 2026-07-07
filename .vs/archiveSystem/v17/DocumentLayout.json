@@ -3,12 +3,28 @@
   "WorkspaceRootPath": "C:\\Users\\tareq\\Desktop\\archiveSystem\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\wwwroot\\js\\swalhelper.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
-      "RelativeMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|solutionrelative:wwwroot\\js\\swalhelper.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\views\\shared\\partial\\_navbar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
       "RelativeMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|solutionrelative:views\\shared\\partial\\_navbar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\views\\shared\\partial\\_sidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|solutionrelative:views\\shared\\partial\\_sidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
+      "RelativeMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
+      "RelativeMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|solutionrelative:wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\wwwroot\\js\\swalhelper.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
+      "RelativeMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|solutionrelative:wwwroot\\js\\swalhelper.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\controllers\\itemcontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -19,10 +35,6 @@
       "RelativeMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|solutionrelative:controllers\\homecontroller.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|solutionrelative:views\\shared\\_layout.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\helper\\folderhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|solutionrelative:helper\\folderhelper.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -31,16 +43,8 @@
       "RelativeMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|solutionrelative:views\\shared\\partial\\_footer.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
-      "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\views\\shared\\partial\\_sidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|solutionrelative:views\\shared\\partial\\_sidebar.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
-    },
-    {
       "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}",
       "RelativeMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|solutionrelative:wwwroot\\js\\site.js||{14D17961-FE51-464D-9111-C4AF11D7D99A}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}",
-      "RelativeMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|solutionrelative:wwwroot\\css\\site.css||{A5401142-F49D-43DB-90B1-F57BA349E55C}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\models\\database\\attachment.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
@@ -49,10 +53,6 @@
     {
       "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\models\\database\\type.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|solutionrelative:models\\database\\type.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
-    },
-    {
-      "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
-      "RelativeMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|solutionrelative:views\\home\\index.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}"
     },
     {
       "AbsoluteMoniker": "D:0:0:{FBE1B486-FB1F-4AC5-9566-2F177813DB33}|archiveSystem.csproj|c:\\users\\tareq\\desktop\\archivesystem\\views\\item\\createfolder.cshtml||{40D31677-CBC0-4297-A9EF-89D907823A98}",
@@ -70,24 +70,11 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 4,
+          "SelectedChildIndex": 5,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 6,
-              "Title": "_Footer.cshtml",
-              "DocumentMoniker": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Views\\Shared\\partial\\_Footer.cshtml",
-              "RelativeDocumentMoniker": "Views\\Shared\\partial\\_Footer.cshtml",
-              "ToolTip": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Views\\Shared\\partial\\_Footer.cshtml",
-              "RelativeToolTip": "Views\\Shared\\partial\\_Footer.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAArAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-06T10:45:34.472Z",
-              "EditorCaption": ""
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 7,
+              "DocumentIndex": 1,
               "Title": "_SideBar.cshtml",
               "DocumentMoniker": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Views\\Shared\\partial\\_SideBar.cshtml",
               "RelativeDocumentMoniker": "Views\\Shared\\partial\\_SideBar.cshtml",
@@ -100,7 +87,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 5,
+              "DocumentIndex": 8,
               "Title": "FolderHelper.cs",
               "DocumentMoniker": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Helper\\FolderHelper.cs",
               "RelativeDocumentMoniker": "Helper\\FolderHelper.cs",
@@ -108,12 +95,11 @@
               "RelativeToolTip": "Helper\\FolderHelper.cs",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-06T07:24:38.713Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-06T07:24:38.713Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 8,
+              "DocumentIndex": 10,
               "Title": "site.js",
               "DocumentMoniker": "C:\\Users\\tareq\\Desktop\\archiveSystem\\wwwroot\\js\\site.js",
               "RelativeDocumentMoniker": "wwwroot\\js\\site.js",
@@ -121,51 +107,50 @@
               "RelativeToolTip": "wwwroot\\js\\site.js",
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
-              "WhenOpened": "2026-07-06T06:56:18.499Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-06T06:56:18.499Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 0,
+              "DocumentIndex": 5,
               "Title": "swalHelper.js",
               "DocumentMoniker": "C:\\Users\\tareq\\Desktop\\archiveSystem\\wwwroot\\js\\swalHelper.js",
               "RelativeDocumentMoniker": "wwwroot\\js\\swalHelper.js",
               "ToolTip": "C:\\Users\\tareq\\Desktop\\archiveSystem\\wwwroot\\js\\swalHelper.js",
               "RelativeToolTip": "wwwroot\\js\\swalHelper.js",
-              "ViewState": "AgIAAB4AAAAAAAAAAAAAACcAAAAAAAAAAAAAAA==",
+              "ViewState": "AgIAACIAAAAAAAAAAAAAACcAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001646|",
               "WhenOpened": "2026-07-06T06:47:22.715Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 9,
+              "DocumentIndex": 4,
               "Title": "site.css",
               "DocumentMoniker": "C:\\Users\\tareq\\Desktop\\archiveSystem\\wwwroot\\css\\site.css",
               "RelativeDocumentMoniker": "wwwroot\\css\\site.css",
               "ToolTip": "C:\\Users\\tareq\\Desktop\\archiveSystem\\wwwroot\\css\\site.css",
               "RelativeToolTip": "wwwroot\\css\\site.css",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAFkAAAABAAAAAAAAAA==",
+              "ViewState": "AgIAAEQAAAAAAAAAAAAAAGIAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003000|",
               "WhenOpened": "2026-07-06T06:21:23.369Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 1,
+              "DocumentIndex": 0,
               "Title": "_NavBar.cshtml",
               "DocumentMoniker": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Views\\Shared\\partial\\_NavBar.cshtml",
               "RelativeDocumentMoniker": "Views\\Shared\\partial\\_NavBar.cshtml",
               "ToolTip": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Views\\Shared\\partial\\_NavBar.cshtml",
               "RelativeToolTip": "Views\\Shared\\partial\\_NavBar.cshtml",
-              "ViewState": "AgIAAGIAAAAAAAAAAAAAAHUAAAAEAAAAAAAAAA==",
+              "ViewState": "AgIAAAgAAAAAAAAAAAAAABoAAAATAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-07-06T05:46:00.833Z",
               "EditorCaption": ""
             },
             {
               "$type": "Document",
-              "DocumentIndex": 3,
+              "DocumentIndex": 7,
               "Title": "HomeController.cs",
               "DocumentMoniker": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Controllers\\HomeController.cs",
               "RelativeDocumentMoniker": "Controllers\\HomeController.cs",
@@ -173,12 +158,11 @@
               "RelativeToolTip": "Controllers\\HomeController.cs",
               "ViewState": "AgIAAAgAAAAAAAAAAAAAABYAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-06T05:54:47.037Z",
-              "EditorCaption": ""
+              "WhenOpened": "2026-07-06T05:54:47.037Z"
             },
             {
               "$type": "Document",
-              "DocumentIndex": 11,
+              "DocumentIndex": 12,
               "Title": "Type.cs",
               "DocumentMoniker": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Models\\dataBase\\Type.cs",
               "RelativeDocumentMoniker": "Models\\dataBase\\Type.cs",
@@ -190,7 +174,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 10,
+              "DocumentIndex": 11,
               "Title": "Attachment.cs",
               "DocumentMoniker": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Models\\dataBase\\Attachment.cs",
               "RelativeDocumentMoniker": "Models\\dataBase\\Attachment.cs",
@@ -202,7 +186,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 4,
+              "DocumentIndex": 3,
               "Title": "_Layout.cshtml",
               "DocumentMoniker": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Views\\Shared\\_Layout.cshtml",
               "RelativeDocumentMoniker": "Views\\Shared\\_Layout.cshtml",
@@ -215,7 +199,7 @@
             },
             {
               "$type": "Document",
-              "DocumentIndex": 2,
+              "DocumentIndex": 6,
               "Title": "ItemController.cs",
               "DocumentMoniker": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Controllers\\ItemController.cs",
               "RelativeDocumentMoniker": "Controllers\\ItemController.cs",
@@ -223,8 +207,32 @@
               "RelativeToolTip": "Controllers\\ItemController.cs",
               "ViewState": "AgIAABkAAAAAAAAAAAAAABkAAAAIAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-06T05:54:48.178Z",
+              "WhenOpened": "2026-07-06T05:54:48.178Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Index.cshtml",
+              "DocumentMoniker": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Views\\Home\\Index.cshtml",
+              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
+              "ToolTip": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Views\\Home\\Index.cshtml",
+              "RelativeToolTip": "Views\\Home\\Index.cshtml",
+              "ViewState": "AgIAAA8AAAAAAAAAAAAAAEAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-06T05:45:32.697Z",
               "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "_Footer.cshtml",
+              "DocumentMoniker": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Views\\Shared\\partial\\_Footer.cshtml",
+              "RelativeDocumentMoniker": "Views\\Shared\\partial\\_Footer.cshtml",
+              "ToolTip": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Views\\Shared\\partial\\_Footer.cshtml",
+              "RelativeToolTip": "Views\\Shared\\partial\\_Footer.cshtml",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAArAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
+              "WhenOpened": "2026-07-06T10:45:34.472Z"
             },
             {
               "$type": "Document",
@@ -237,18 +245,6 @@
               "ViewState": "AgIAAAAAAAAAAAAAAAAAAAoAAABRAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
               "WhenOpened": "2026-07-06T05:49:58.836Z"
-            },
-            {
-              "$type": "Document",
-              "DocumentIndex": 12,
-              "Title": "Index.cshtml",
-              "DocumentMoniker": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Views\\Home\\Index.cshtml",
-              "RelativeDocumentMoniker": "Views\\Home\\Index.cshtml",
-              "ToolTip": "C:\\Users\\tareq\\Desktop\\archiveSystem\\Views\\Home\\Index.cshtml",
-              "RelativeToolTip": "Views\\Home\\Index.cshtml",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAASAAAAAAAAAA==",
-              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000759|",
-              "WhenOpened": "2026-07-06T05:45:32.697Z"
             },
             {
               "$type": "Document",

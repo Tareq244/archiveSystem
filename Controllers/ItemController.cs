@@ -24,24 +24,39 @@ namespace archiveSystem.Controllers
         #endregion
 
         #region CreateFolder
-        public IActionResult CreateFolder(string folderName , int parentId)
+        public IActionResult CreateFolder(string folderName, int? parentId)
         {
-            string result = FolderHelper.CreateFolder(_webHostEnvironment, folderName);
+
+            string parentPath = "Uploads";
+
+            if (parentId.HasValue)
+            {
+                var parent = _context.Attachments.Find(parentId.Value);
+
+                if (parent != null)
+                    parentPath = parent.FilePath;
+            }
+
+            string newFolderPath = Path.Combine(parentPath, folderName);
+            string result = FolderHelper.CreateFolder(_webHostEnvironment, newFolderPath);
             ViewBag.Message = result;
 
             var folder = new Attachment
             {
                 Name = folderName,
-                ParentId = parentId,   // null = root
-                TypeId = 1,            // Folder
+                ParentId = parentId,
+                TypeId = 1,
+                Level = 1,
+                SortOrder = 1,             // Folder
                 CreatedAt = DateTime.UtcNow,
                 FilePath = Path.Combine("Uploads", folderName),
+                MimeType = "test",
             };
 
             _context.Attachments.Add(folder);
             _context.SaveChanges();
 
-            return RedirectToAction("Index","Home", new { parentId });
+            return RedirectToAction("Index", "Home");
         }
         #endregion
 

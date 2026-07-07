@@ -1,135 +1,84 @@
-﻿//function showInputSwal(options) {
-//    Swal.fire({
-//        title: options.title,
-//        text: options.text,
-//        imageUrl: options.imageUrl,
-//        imageWidth: options.imageWidth || 120,
-//        imageHeight: options.imageHeight || 120,
-//        input: 'text',
-//        inputPlaceholder: options.placeholder || '',
-//        showCancelButton: true,
-//        confirmButtonText: options.confirmText || 'Save',
-//        cancelButtonText: options.cancelText || 'Cancel',
-//        confirmButtonColor: '#198754',
-//        cancelButtonColor: '#dc3545',
-//        customClass: {
-//            popup: 'mySwal',
-//            confirmButton: 'btn btn-success',
-//            cancelButton: 'btn btn-danger'
-//        },
-//        inputValidator: (value) => {
-//            if (!value) {
-//                return options.validationMessage || 'This field is required';
-//            }
-//        }
-//    }).then((result) => {
-//        if (result.isConfirmed) {
-//            const form = document.createElement("form");
-//            form.method = "POST";
-//            form.action = options.action;
-//            const input = document.createElement("input");
-//            input.type = "hidden";
-//            input.name = options.inputName || "name";
-//            input.value = result.value;
-//            form.appendChild(input);
-//            document.body.appendChild(form);
-//            form.submit();
-//        }
-//    });
-//}
+﻿function showInputSwal(options) {
+    // 1. إنشاء حاوية النافذة
+    const overlay = document.createElement('div');
+    overlay.className = 'custom-modal-overlay';
+    overlay.id = 'folderModalOverlay';
 
+    overlay.innerHTML = `
+        <div class="custom-modal-box">
+            ${options.imageUrl ? `<img src="${options.imageUrl}" alt="icon">` : ''}
+            <h3>${options.title || 'Create Folder'}</h3>
+            
+            <div class="custom-modal-form-group">
+                <label>${options.lableName || ''}</label>
+                <input type="text" id="customFolderName" class="custom-modal-input" placeholder="${options.placeholder || 'Enter name...'}">
+            </div>
 
-function showInputSwal(options) {
-
-    Swal.fire({
-        title: options.title,
-                text: options.text,
-                imageUrl: options.imageUrl,
-                imageWidth: options.imageWidth || 120,
-                imageHeight: options.imageHeight || 120,
-                input: 'text',
-                inputPlaceholder: options.placeholder || '',
-                showCancelButton: true,
-                confirmButtonText: options.confirmText || 'Save',
-                cancelButtonText: options.cancelText || 'Cancel',
-                confirmButtonColor: '#198754',
-                cancelButtonColor: '#dc3545',
-                customClass: {
-                    popup: 'mySwal',
-                    confirmButton: 'btn btn-success',
-                    cancelButton: 'btn btn-danger'
-                },
-
-        html: `
-            <div class="mb-2">
+            <div class="custom-modal-form-group">
                 <label>Location</label>
-                <select id="folderType" class="swal2-input">
-                    <option value="root">Root</option>
+                <select id="customFolderType" class="custom-modal-input">
+                    <option value="null">Root (Main)</option>
                     <option value="parent">Inside Folder</option>
                 </select>
             </div>
 
-            <div id="parentContainer" style="display:none;">
-                <label>Parent</label>
-                <select id="parentSelect" class="swal2-input">
+            <div id="customParentContainer" class="custom-modal-form-group" style="display:none;">
+                <label>Select Parent</label>
+                <select id="customParentSelect" class="custom-modal-input">
                     ${options.parentOptions || ''}
                 </select>
             </div>
 
-        `,
+            <div class="custom-modal-actions">
+                <button type="button" class="btn-cancel" onclick="closeFolderModal()">Cancel</button>
+                <button type="button" class="btn-save" id="btnSubmitFolder">Save</button>
+            </div>
+        </div>
+    `;
 
-        didOpen: () => {
+    document.body.appendChild(overlay);
 
-            const folderType = document.getElementById('folderType');
-            const parentContainer = document.getElementById('parentContainer');
-
-            folderType.addEventListener('change', function () {
-                if (this.value === 'parent') {
-                    parentContainer.style.display = 'block';
-                } else {
-                    parentContainer.style.display = 'none';
-                }
-            });
-        },
-
-        preConfirm: () => {
-
-            const name = document.getElementById('folderName').value;
-            const type = document.getElementById('folderType').value;
-            const parentId = document.getElementById('parentSelect')?.value || null;
-
-            if (!name) {
-                Swal.showValidationMessage("Folder name is required");
-                return false;
-            }
-
-            return {
-                name,
-                type,
-                parentId
-            };
-        }
-
-    }).then((result) => {
-
-        if (result.isConfirmed) {
-
-            const form = document.createElement("form");
-            form.method = "POST";
-            form.action = options.action;
-
-            const inputs = result.value;
-
-            for (let key in inputs) {
-                const input = document.createElement("input");
-                input.type = "hidden";
-                input.name = key;
-                input.value = inputs[key];
-                form.appendChild(input);
-            }
-
-            document.body.appendChild(form);
-            form.submit();
-        }
+    // 2. منطق إظهار/إخفاء قائمة الأب
+    const typeSelect = document.getElementById('customFolderType');
+    const parentContainer = document.getElementById('customParentContainer');
+    
+    typeSelect.addEventListener('change', function() {
+        parentContainer.style.display = (this.value === 'parent') ? 'block' : 'none';
     });
+
+    // 3. منطق الحفظ
+    document.getElementById('btnSubmitFolder').onclick = function() {
+        const name = document.getElementById('customFolderName').value.trim();
+        const type = document.getElementById('customFolderType').value;
+        const parentId = (type === 'parent') ? document.getElementById('customParentSelect').value : '';
+
+        if (!name) {
+            alert("Please enter a folder name");
+            return;
+        }
+
+        // إرسال البيانات
+        const form = document.createElement("form");
+        form.method = "POST";
+        form.action = options.action;
+
+        const nameInput = document.createElement("input");
+        nameInput.type = "hidden"; nameInput.name = "folderName"; nameInput.value = name;
+        form.appendChild(nameInput);
+
+        const parentInput = document.createElement("input");
+        parentInput.type = "hidden"; parentInput.name = "parentId"; parentInput.value = parentId;
+        form.appendChild(parentInput);
+
+        document.body.appendChild(form);
+        form.submit();
+    };
+}
+
+// وظيفة إغلاق النافذة
+function closeFolderModal() {
+    const modal = document.getElementById('folderModalOverlay');
+    if (modal) {
+        modal.remove();
+    }
 }
