@@ -5,7 +5,6 @@ using archiveSystem.Models.dataBase;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
-
 namespace archiveSystem.Controllers
 {
     public class ItemController : Controller
@@ -55,6 +54,10 @@ namespace archiveSystem.Controllers
 
             _context.Attachments.Add(folder);
             _context.SaveChanges();
+
+            TempData["SwalTitle"] = "Done";
+            TempData["SwalText"] = "Folder added successfully";
+            TempData["SwalImage"] = "/gif/approve.gif";
 
             return RedirectToAction("Index", "Home");
         }

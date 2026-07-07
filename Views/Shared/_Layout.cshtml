@@ -13,29 +13,46 @@
 </head>
 
 <body>
-        <!-- استدعاء الـ Navbar Partial -->
-        <partial name="Partial/_Navbar" />
-        <div class="d-flex">
-            <!-- استدعاء الـ Sidebar Partial -->
-            <partial name="Partial/_Sidebar" />
+    <!-- استدعاء الـ Navbar Partial -->
+    <partial name="Partial/_Navbar" />
+    <div class="d-flex">
+        <!-- استدعاء الـ Sidebar Partial -->
+        <partial name="Partial/_Sidebar" />
 
-            <!-- Content -->
-            <div class="flex-grow-1 p-4">
-                <main role="main" class="colorSec">
-                    @RenderBody()
-                </main>
-            </div>
-
+        <!-- Content -->
+        <div class="flex-grow-1 p-4">
+            <main role="main" class="colorSec">
+                @RenderBody()
+            </main>
         </div>
 
-        <footer class="border-top footer text-muted">
-                <aside>
-                    @await Html.PartialAsync("Partial/_Footer")
-                </aside>
-            </footer>
-    
+    </div>
+
+    <footer class="border-top footer text-muted">
+        <aside>
+            @await Html.PartialAsync("Partial/_Footer")
+        </aside>
+    </footer>
 
 
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+
+    @if (TempData["SwalTitle"] != null)
+    {
+        <script>
+            Swal.fire({
+            title: '@TempData["SwalTitle"]',
+            text: '@TempData["SwalText"]',
+            imageUrl: '@TempData["SwalImage"]',
+            imageWidth: 120,
+            imageHeight: 120,
+            confirmButtonText: 'OK',
+            customClass: {
+            popup: 'mySwal'
+            }
+            });
+        </script>
+    }
 
     
     <script src="~/lib/jquery/dist/jquery.min.js"></script>

@@ -41,19 +41,29 @@
     // 2. منطق إظهار/إخفاء قائمة الأب
     const typeSelect = document.getElementById('customFolderType');
     const parentContainer = document.getElementById('customParentContainer');
-    
-    typeSelect.addEventListener('change', function() {
+
+    typeSelect.addEventListener('change', function () {
         parentContainer.style.display = (this.value === 'parent') ? 'block' : 'none';
     });
 
     // 3. منطق الحفظ
-    document.getElementById('btnSubmitFolder').onclick = function() {
+    document.getElementById('btnSubmitFolder').onclick = function () {
         const name = document.getElementById('customFolderName').value.trim();
         const type = document.getElementById('customFolderType').value;
         const parentId = (type === 'parent') ? document.getElementById('customParentSelect').value : '';
 
         if (!name) {
-            alert("Please enter a folder name");
+            Swal.fire({
+                title: 'Oop\'s',
+                imageUrl: "/gif/delete.gif",
+                imageWidth: 120,
+                imageHeight: 120,
+                text: 'Please enter a folder name',
+                confirmButtonText: 'OK',
+                customClass: {
+                    popup: 'mySwal'
+                }
+            });
             return;
         }
 
@@ -79,6 +89,21 @@
 function closeFolderModal() {
     const modal = document.getElementById('folderModalOverlay');
     if (modal) {
+        
         modal.remove();
+            return;
     }
+}
+
+function accepte(){
+Swal.fire({
+    title: 'Done',
+    imageUrl: '/gif/approve.gif',
+    imageWidth: 120,
+    imageHeight: 120,
+    text: 'Folder added successfully',
+    confirmButtonText: 'OK'
+}).then(() => {
+    location.reload();
+});
 }
