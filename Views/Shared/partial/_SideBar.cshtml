@@ -1,76 +1,129 @@
 @using archiveSystem.Models.dataBase
+@{
+    var folders = ViewBag.SidebarFolders as List<Attachment> ?? new List<Attachment>();
+}
 
-<div class="colorPrim position-fixed start-0 h-100 overflow-auto"
-     style="width:280px; box-shadow: 0 4px 15px rgba(0,0,0,0.9);">
-        
-    <ul class="nav nav-pills flex-column mb-auto">
-        <li class="nav-item mb-1">
-            <a href="#" class="nav-link active">
-                <i class="bi bi-house-door me-2"></i>
+<div class="colorPrim position-fixed vh-100 overflow-auto d-flex flex-column shadow-lg" style="width:280px;">
+
+    <!-- Logo -->
+    <div class="p-4 border-bottom border-light border-opacity-25">
+        <h4 class="fw-bold mb-0">Archive</h4>
+        <small class="text-white-50">Document Management</small>
+    </div>
+
+    <!-- Navigation -->
+    <ul class="nav nav-pills flex-column gap-2 p-3">
+
+        <li class="nav-item">
+            <a class="nav-link active rounded-3 d-flex align-items-center" href="#">
+                <i class="bi bi-house-door me-3"></i>
                 Home
             </a>
         </li>
-        <li class="mb-1">
-            <a class="nav-link text-white d-flex justify-content-between align-items-center"
-               data-bs-toggle="collapse"
-               href="#documents"
-               role="button"
-               aria-expanded="false"
-               aria-controls="documents">
+
+        <li class="nav-item">
+
+            <a class="nav-link text-white rounded-3 d-flex justify-content-between align-items-center"
+               data-bs-toggle="collapse" href="#documents">
+
                 <span>
-                    <i class="bi bi-folder2-open me-2"></i>
+                    <i class="bi bi-folder2-open me-3"></i>
                     Documents
                 </span>
-                <i class="bi bi-chevron-right"></i>
+
+                <i class="bi bi-chevron-right small arrow"></i>
+
             </a>
-            <div class="collapse" id="documents">
-                <ul class="btn-toggle-nav list-unstyled fw-normal small ps-4">
-                    @model List<Attachment>
-                    @foreach (var item in Model)
+
+            <div class="collapse mt-2" id="documents">
+
+                <div class="d-grid gap-1 ms-4">
+
+                    @if (folders.Any())
                     {
-                        <a href="@Url.Action("Index", "Home", new { parentId = item.AttachmentId })"
-                           class="nav-link text-white">
-                            <i class="bi bi-folder me-2"></i>
-                            @item.Name
-                        </a>
+                        foreach (Attachment item in folders)
+                        {
+                            @* <a href="@Url.Action("Index","Home",new { parentId = item.AttachmentId })"
+                               class="btn btn-sm btn-outline-light text-start border-0">
+                                <i class="bi bi-folder me-2"></i>
+                                @item.Name
+                            </a> *@
+
+                            <a class="nav-link" data-bs-toggle="collapse" href="#folder-@item.AttachmentId">
+
+                                <i class="bi bi-folder"></i>
+
+                                @item.Name
+
+                            </a>
+                            <div class="collapse" id="folder-@item.AttachmentId">
+                            </div>
+
+                        }
+                    }
+                    else
+                    {
+                        <small class="text-white-50 ms-2">No folders</small>
                     }
 
-                </ul>
+                </div>
+
             </div>
+
         </li>
-        <li class="mb-1">
-            <a href="#" class="nav-link text-white">
-                <i class="bi bi-people me-2"></i>
+
+        <li class="nav-item">
+            <a class="nav-link text-white rounded-3" href="#">
+                <i class="bi bi-people me-3"></i>
                 Users
             </a>
         </li>
-        <li class="mb-1">
-            <a href="#" class="nav-link text-white">
-                <i class="bi bi-gear me-2"></i>
+
+        <li class="nav-item">
+            <a class="nav-link text-white rounded-3" href="#">
+                <i class="bi bi-gear me-3"></i>
                 Settings
             </a>
         </li>
+
     </ul>
-    <hr>
-    <div class="dropdown">
-        <a href="#"
-           class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
-           data-bs-toggle="dropdown">
 
-            <img src="https://github.com/mdo.png"
-                 width="32"
-                 height="32"
-                 class="rounded-circle me-2">
+    <!-- User -->
+    <div class="mt-auto p-3 border-top border-light border-opacity-25">
 
-            <strong>Tareq</strong>
+        <div class="dropdown">
 
-        </a>
+            <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
+               data-bs-toggle="dropdown">
 
-        <ul class="dropdown-menu dropdown-menu-dark shadow">
-            <li><a class="dropdown-item" href="#">Profile</a></li>
-            <li><a class="dropdown-item" href="#">Settings</a></li>
-            <li><hr class="dropdown-divider"></li>
-            <li><a class="dropdown-item" href="#">Logout</a></li>
-        </ul>
+                <img src="https://github.com/mdo.png" width="42" height="42" class="rounded-circle me-2">
+
+                <div>
+                    <div class="fw-semibold">Tareq</div>
+                    <small class="text-white-50">Administrator</small>
+                </div>
+
+            </a>
+
+            <ul class="dropdown-menu dropdown-menu-dark w-100">
+
+                <li><a class="dropdown-item" href="#">Profile</a></li>
+                <li><a class="dropdown-item" href="#">Settings</a></li>
+
+                <li>
+                    <hr class="dropdown-divider">
+                </li>
+
+                <li>
+                    <a class="dropdown-item text-danger" href="#">
+                        Logout
+                    </a>
+                </li>
+
+            </ul>
+
+        </div>
+
     </div>
+
 </div>

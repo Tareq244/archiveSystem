@@ -23,19 +23,24 @@ namespace archiveSystem.Controllers
         #region views
         public IActionResult Index(int parentId)
         {
-            var folders = _context.Attachments.Where(x => x.ParentId == parentId && x.TypeId == 1 && !x.IsDeleted)
-        .ToList();
+            var folders = _context.Attachments.Where(x => x.ParentId == parentId && x.TypeId == 1 && !x.IsDeleted).ToList();
 
             ViewBag.ParentId = parentId;
 
-            ViewBag.Parents = _context.Attachments
-    .Where(x => x.TypeId == 1)
-    .Select(x => new SelectListItem
-    {
-        Value = x.AttachmentId.ToString(),
-        Text = x.Name
-    })
-    .ToList();
+            // ✅ تخزين المجلدات في ViewBag
+            ViewBag.Folders = _context.Attachments
+                .Where(x => x.TypeId == 1 && !x.IsDeleted)
+                .Select(x => new SelectListItem
+                {
+                    Value = x.AttachmentId.ToString(),
+                    Text = x.Name
+                })
+                .ToList();
+
+            // ✅ تخزين المجلدات الكاملة للـ Sidebar
+            ViewBag.SidebarFolders = _context.Attachments
+                .Where(x => x.TypeId == 1 && !x.IsDeleted)
+                .ToList();
 
             return View(folders);
         }
