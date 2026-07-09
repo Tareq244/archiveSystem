@@ -20,15 +20,21 @@ namespace archiveSystem.Controllers
         }
         #endregion
 
-        #region views
-        public IActionResult Index(int parentId)
+
+        #region get sub folders
+        private List<archiveSystem.Models.dataBase.Attachment> GetFolders(int? parentId)
         {
-            var folders = _context.Attachments.Where(x => x.ParentId == parentId && x.TypeId == 1 && !x.IsDeleted).ToList();
-
-            ViewBag.ParentId = parentId;
-
-            // ✅ تخزين المجلدات في ViewBag
-            ViewBag.Folders = _context.Attachments
+            return _context.Attachments
+                .Where(x => x.ParentId == parentId &&
+                            x.TypeId == 1 &&
+                            !x.IsDeleted)
+                .ToList();
+        }
+        #endregion
+        
+        private List<SelectListItem> GetFolderOptions()
+        {
+            return _context.Attachments
                 .Where(x => x.TypeId == 1 && !x.IsDeleted)
                 .Select(x => new SelectListItem
                 {
@@ -36,15 +42,31 @@ namespace archiveSystem.Controllers
                     Text = x.Name
                 })
                 .ToList();
+        }
 
-            // ✅ تخزين المجلدات الكاملة للـ Sidebar
-            ViewBag.SidebarFolders = _context.Attachments
+
+        private List<archiveSystem.Models.dataBase.Attachment> GetSidebarFolders()
+        {
+            return _context.Attachments
                 .Where(x => x.TypeId == 1 && !x.IsDeleted)
                 .ToList();
+        }
+
+
+        #region views
+        public IActionResult Index(int? parentId)
+        {
+            ViewBag.ParentId = parentId;
+            ViewBag.Folders = GetFolderOptions();
+            ViewBag.SidebarFolders = GetSidebarFolders();
+
+            var folders = GetFolders(parentId);
 
             return View(folders);
         }
         #endregion
+
+
 
         public IActionResult Privacy()
         {

@@ -61,9 +61,20 @@ body{
 select{
   cursor: pointer;
 }
-button {
-    cursor: pointer;
+
+button,
+li{
+  transition: all .35s ease;
+  cursor: pointer;
 }
+
+
+button:hover,
+li:hover{
+  transform: scale(1.0) rotate(3deg);
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,.3));
+}
+
 .colorPrim {
     background: var(--primary-bg);
     color: var(--primary-text);
@@ -217,3 +228,13 @@ a[aria-expanded="true"] .arrow-icon {
 a[aria-expanded="true"] .arrow {
     transform: rotate(90deg);
 }
+
+.logo-hover img {
+    transition: all .35s ease;
+}
+
+.logo-hover:hover img {
+    transform: scale(1.15) rotate(5deg);
+    filter: drop-shadow(0 5px 10px rgba(0,0,0,.3));
+}
+

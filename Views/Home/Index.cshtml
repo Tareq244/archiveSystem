@@ -1,56 +1,41 @@
-﻿@{
+﻿@* @{
     ViewData["Title"] = "Home Page";
 }
-
 <div class="text-center">
     <h1 class="display-4">Welcome</h1>
     <p>web-based application for managing and organizing digital files and folders. It provides secure storage, easy access, and efficient document management.</p>
-
     <div class="mt-4">
-        @* <a href="@Url.Action("CreateFolder", "Item")" class="btn btn-primary m-2">
-            Create Uploads Folder
-        </a> *@
-
         <button type="button"
                 class="btn btn-primary"
                 data-bs-toggle="modal"
                 data-bs-target="#createFolderModal">
             Create Folder
         </button>
-        
         <a href="@Url.Action("CheckFolder", "Item")" class="btn btn-info m-2">
             Check Uploads Folder
         </a>
-        
         <a href="@Url.Action("CreateMultipleFolders", "Item")" class="btn btn-success m-2">
             Create Multiple Folders
         </a>
-        
         <a href="@Url.Action("DeleteFolder", "Item")" class="btn btn-danger m-2">
             Delete Temp Folder
         </a>
     </div>
-
-
     <div class="modal fade" id="createFolderModal" tabindex="-1">
         <div class="modal-dialog">
             <div class="modal-content">
-
                 <div class="modal-header">
                     <h5 class="modal-title">Create Folder</h5>
                     <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
                 </div>
-
                 <div class="modal-body">
                     <form asp-controller="Item" asp-action="CreateFolder" method="post">
-
                         <div class="mb-3">
                             <label class="form-label">Folder Name</label>
                             <input type="text"
                                    name="folderName"
                                    class="form-control" />
                         </div>
-
                         <button type="submit" class="btn btn-success">
                             Create
                         </button>
@@ -59,10 +44,8 @@
                                 data-bs-dismiss="modal">
                             Cancel
                         </button>
-
                     </form>
                 </div>
-
             </div>
         </div>
     </div>
@@ -72,7 +55,6 @@
             @ViewBag.Message
         </div>
     }
-
     @if (ViewBag.Messages != null)
     {
         <div class="alert alert-info mt-3">
@@ -82,5 +64,15 @@
             }
         </div>
     }
-</div>
+</div> *@
+
+@* @using archiveSystem.Models.dataBase;
+@model (List<Attachment> Folders, int? ParentId)
+
+@{
+    var children = Model.Folders
+    .Where(x => x.ParentId == Model.ParentId)
+    .OrderBy(x => x.CreatedAt)
+    .ToList();
+} *@
 
