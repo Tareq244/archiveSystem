@@ -72,7 +72,6 @@ li{
 button:hover,
 li:hover{
   transform: scale(1.0) rotate(3deg);
-    filter: drop-shadow(0 5px 10px rgba(0,0,0,.3));
 }
 
 .colorPrim {

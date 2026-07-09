@@ -27,13 +27,18 @@ namespace archiveSystem.Controllers
         {
 
             string parentPath = "Uploads";
+            int level = 0;
+            Attachment parent = null;
 
             if (parentId.HasValue)
             {
-                var parent = _context.Attachments.Find(parentId.Value);
+                parent = _context.Attachments.Find(parentId.Value);
 
                 if (parent != null)
-                    parentPath = parent.FilePath;
+                {
+                 parentPath = parent.FilePath;
+                 level = parent.Level + 1;   
+                }
             }
 
             string newFolderPath = Path.Combine(parentPath, folderName);
@@ -45,11 +50,11 @@ namespace archiveSystem.Controllers
                 Name = folderName,
                 ParentId = parentId,
                 TypeId = 1,
-                Level = 1,
+                Level = level,
                 SortOrder = 1,             // Folder
                 CreatedAt = DateTime.UtcNow,
-                FilePath = Path.Combine("Uploads", folderName),
-                MimeType = "test",
+                FilePath = newFolderPath,
+                MimeType = "Folder",
             };
 
             _context.Attachments.Add(folder);

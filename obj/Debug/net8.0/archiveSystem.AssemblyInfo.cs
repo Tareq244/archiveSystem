@@ -13,7 +13,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("archiveSystem")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+ff4bea57a4ff52500c528402a3f3a1f0a4073a07")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+873d43cc58536f0e49e5fde83c2e61a620a8c970")]
 [assembly: System.Reflection.AssemblyProductAttribute("archiveSystem")]
 [assembly: System.Reflection.AssemblyTitleAttribute("archiveSystem")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
