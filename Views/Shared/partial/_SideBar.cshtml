@@ -1,11 +1,12 @@
 @using archiveSystem.Models.dataBase
 @{
     var folders = ViewBag.SidebarFolders as List<Attachment> ?? new List<Attachment>();
+    var userName = Context.Session.GetString("UserName") ?? "Guest";
 }
 <div class="colorPrim position-fixed vh-100 overflow-auto d-flex flex-column shadow-lg" style="width:220px;">
     <!-- Logo -->
     <div class="p-4 border-bottom border-light border-opacity-25">
-        <h4 class="fw-bold mb-0">Tareq Alsadaqa</h4>
+        <h4 class="fw-bold mb-0">@userName</h4>
         @* <small class="text-white-50">@DateTime.Now.ToString("dd/MM/yyyy HH:mm")</small> *@
         <small class="text-white-50" id="liveTime"></small>
     </div>

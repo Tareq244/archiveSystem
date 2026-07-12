@@ -54,7 +54,6 @@ namespace archiveSystem.Controllers
                 SortOrder = 1,             // Folder
                 CreatedAt = DateTime.UtcNow,
                 FilePath = newFolderPath,
-                MimeType = "Folder",
             };
 
             _context.Attachments.Add(folder);
@@ -67,6 +66,22 @@ namespace archiveSystem.Controllers
             return RedirectToAction("Index", "Home");
         }
         #endregion
-        
+
+        #region getParent
+        [HttpGet]
+        public IActionResult GetParents()
+        {
+            var parents = _context.Attachments
+                .Where(x => x.TypeId == 1 && !x.IsDeleted)
+                .Select(x => new
+                {
+                    id = x.AttachmentId,
+                    name = x.Name
+                })
+                .ToList();
+
+            return Json(parents);
+        }
+        #endregion
     }
 }

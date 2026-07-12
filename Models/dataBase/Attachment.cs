@@ -4,7 +4,7 @@ using System.ComponentModel.DataAnnotations.Schema;
 using System.Text.Json.Serialization;
 namespace archiveSystem.Models.dataBase
 {
-    public class Attachment
+    public class Attachment : Base
     {
         [Key]
         public int AttachmentId { get; set; }
@@ -36,18 +36,6 @@ namespace archiveSystem.Models.dataBase
         [StringLength(50)]
         [Display(Name = "File Extension")]
         public string? FileExtension { get; set; }
-        [StringLength(100)]
-        [Display(Name = "MIME Type")]
-        public string MimeType { get; set; }
-        [StringLength(100)]
-        [Display(Name = "Created By")]
-        public string? CreatedBy { get; set; }
-        [Display(Name = "Created At")]
-        public DateTime CreatedAt { get; set; } = DateTime.UtcNow;
-        [Display(Name = "Updated At")]
-        public DateTime? UpdatedAt { get; set; }
-        [Display(Name = "Is Deleted")]
-        public bool IsDeleted { get; set; } = false;
         [InverseProperty("Parent")]
         [JsonIgnore]
         public virtual ICollection<Attachment> Children { get; set; } = new List<Attachment>();

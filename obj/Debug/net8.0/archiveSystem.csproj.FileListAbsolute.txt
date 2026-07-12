@@ -156,3 +156,4 @@ C:\Users\tareq\Desktop\archiveSystem\obj\Debug\net8.0\refint\archiveSystem.dll
 C:\Users\tareq\Desktop\archiveSystem\obj\Debug\net8.0\archiveSystem.pdb
 C:\Users\tareq\Desktop\archiveSystem\obj\Debug\net8.0\archiveSystem.genruntimeconfig.cache
 C:\Users\tareq\Desktop\archiveSystem\obj\Debug\net8.0\ref\archiveSystem.dll
+C:\Users\tareq\Desktop\archiveSystem\obj\Debug\net8.0\staticwebassets.upToDateCheck.txt

@@ -31,7 +31,8 @@ namespace archiveSystem.Controllers
                 .ToList();
         }
         #endregion
-        
+
+
         private List<SelectListItem> GetFolderOptions()
         {
             return _context.Attachments
@@ -44,14 +45,14 @@ namespace archiveSystem.Controllers
                 .ToList();
         }
 
-
+        #region get all folders
         private List<archiveSystem.Models.dataBase.Attachment> GetSidebarFolders()
         {
             return _context.Attachments
                 .Where(x => x.TypeId == 1 && !x.IsDeleted)
                 .ToList();
         }
-
+        #endregion
 
         #region views
         public IActionResult Index(int? parentId)
