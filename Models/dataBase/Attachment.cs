@@ -36,6 +36,10 @@ namespace archiveSystem.Models.dataBase
         [StringLength(50)]
         [Display(Name = "File Extension")]
         public string? FileExtension { get; set; }
+        public int? UserId { get; set; }
+
+        [ForeignKey("UserId")]
+        public virtual Users? User { get; set; }
         [InverseProperty("Parent")]
         [JsonIgnore]
         public virtual ICollection<Attachment> Children { get; set; } = new List<Attachment>();

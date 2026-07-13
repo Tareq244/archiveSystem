@@ -87,6 +87,9 @@ namespace archiveSystem.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("nvarchar(100)");
 
+                    b.Property<int?>("UserId")
+                        .HasColumnType("int");
+
                     b.HasKey("AttachmentId");
 
                     b.HasIndex("IsDeleted");
@@ -96,6 +99,8 @@ namespace archiveSystem.Migrations
                     b.HasIndex("ParentId");
 
                     b.HasIndex("TypeId");
+
+                    b.HasIndex("UserId");
 
                     b.HasIndex("ParentId", "TypeId", "IsDeleted");
 
@@ -214,7 +219,7 @@ namespace archiveSystem.Migrations
                         new
                         {
                             UserId = 1,
-                            CreatedAt = new DateTime(2026, 7, 12, 7, 24, 16, 439, DateTimeKind.Utc).AddTicks(4130),
+                            CreatedAt = new DateTime(2026, 7, 13, 7, 43, 41, 186, DateTimeKind.Utc).AddTicks(6055),
                             Email = "admin@example.com",
                             Firstname = "Admin",
                             IsDeleted = false,
@@ -236,14 +241,26 @@ namespace archiveSystem.Migrations
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
+                    b.HasOne("archiveSystem.Models.dataBase.Users", "User")
+                        .WithMany("Attachments")
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Restrict);
+
                     b.Navigation("Parent");
 
                     b.Navigation("Type");
+
+                    b.Navigation("User");
                 });
 
             modelBuilder.Entity("archiveSystem.Models.dataBase.Attachment", b =>
                 {
                     b.Navigation("Children");
+                });
+
+            modelBuilder.Entity("archiveSystem.Models.dataBase.Users", b =>
+                {
+                    b.Navigation("Attachments");
                 });
 #pragma warning restore 612, 618
         }

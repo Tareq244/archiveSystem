@@ -7,7 +7,7 @@ using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
 namespace archiveSystem.Controllers
 {
-    public class ItemController : Controller
+    public class ItemController : BaseController
     {
         #region properties
         private readonly IWebHostEnvironment _webHostEnvironment;
@@ -19,8 +19,11 @@ namespace archiveSystem.Controllers
         {
             _context = context;
             _webHostEnvironment = webHostEnvironment;
+            
         }
         #endregion
+
+        
 
         #region CreateFolder
         public IActionResult CreateFolder(string folderName, int? parentId)
@@ -54,6 +57,7 @@ namespace archiveSystem.Controllers
                 SortOrder = 1,             // Folder
                 CreatedAt = DateTime.UtcNow,
                 FilePath = newFolderPath,
+                UserId = CurrentUserId.Value,
             };
 
             _context.Attachments.Add(folder);

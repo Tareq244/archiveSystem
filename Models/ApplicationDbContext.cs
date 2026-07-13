@@ -56,6 +56,11 @@ namespace archiveSystem.Models
                     .WithMany()
                     .HasForeignKey(e => e.TypeId)
                     .OnDelete(DeleteBehavior.Restrict);
+                // Relationship with User
+                entity.HasOne(e => e.User)
+                      .WithMany(u => u.Attachments)
+                      .HasForeignKey(e => e.UserId)
+                      .OnDelete(DeleteBehavior.Restrict);
 
                 // Indexes for performance
                 entity.HasIndex(e => e.ParentId);

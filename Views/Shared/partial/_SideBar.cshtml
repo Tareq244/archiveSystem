@@ -1,7 +1,7 @@
 @using archiveSystem.Models.dataBase
 @{
     var folders = ViewBag.SidebarFolders as List<Attachment> ?? new List<Attachment>();
-    var userName = Context.Session.GetString("UserName") ?? "Guest";
+    var userName = Context.Session.GetString("Username") ?? "Guest";
 }
 <div class="colorPrim position-fixed vh-100 overflow-auto d-flex flex-column shadow-lg" style="width:220px;">
     <!-- Logo -->

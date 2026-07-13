@@ -16,11 +16,14 @@ namespace archiveSystem.Controllers
         }
         #endregion
 
+        #region view
         public IActionResult Index()
         {
             return View();
         }
+        #endregion
 
+        #region Login Authentication
         public IActionResult auth(string email, string password)
         {
             var user = _context.Users
@@ -32,18 +35,23 @@ namespace archiveSystem.Controllers
                 ViewBag.Error = "Invalid username or password";
                 return RedirectToAction("Index");
             }
-
-
+            Console.WriteLine("*****************");
+            Console.WriteLine(user.Firstname);
+            Console.WriteLine("*****************");
             // حفظ بيانات المستخدم بالـ Session
-            HttpContext.Session.SetString("Username", user.Firstname);
-
+            HttpContext.Session.SetString("Username", user.Firstname +" "+ user.Lastname);
+            HttpContext.Session.SetInt32("UserId", user.UserId);
 
             return RedirectToAction("Index", "Home");
         }
+        #endregion
+
+        #region Logout
         public IActionResult Logout()
         {
-
+            HttpContext.Session.Clear();
             return RedirectToAction("Index");
         }
+        #endregion
     }
 }

@@ -1,16 +1,12 @@
 <nav class="navbar navbar-expand-lg border-bottom shadow-sm px-4 colorPrim" style="box-shadow: 0 4px 15px rgba(0,0,0,0.9);">
     <div class="container-fluid">
-
         <a class="navbar-brand logo-hover" href="https://gs1jo.org.jo/" target="blank">
             <img src="~/images/logo1.png" alt="GS1" width="55" height="50" />
         </a>
-
-        <!-- زر القائمة للشاشات الصغيرة -->
         <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
                 aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
             <span class="navbar-toggler-icon"></span>
         </button>
-
         <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
             <!-- الأيقونات (جهة اليمين) -->
             <ul class="navbar-nav me-auto align-items-center" style="font-size: 20px;">
@@ -25,43 +21,34 @@
                         <i class="fas fa-folder-plus text-success"></i>
                     </a>
                 </li>
-                
                 <li class="nav-item">
                     <a class="nav-link" href="#" title="Upload File" onclick="createFile()">
                         <i class="fas fa-cloud-upload-alt" style="color: #007bff;"></i>
                     </a>
                 </li>
-
                 @* <li class="nav-item">
                     <a class="nav-link" href="#" title="Delete Selected">
                         <i class="fas fa-trash text-danger"></i>
                     </a>
                 </li> *@
             </ul>
-
-            <!-- شريط البحث في النص -->
             <form class="d-flex mx-auto" role="search" style="flex: 0 0 40%;">
                 <input class="form-control me-2" type="search" placeholder="Search for files..." aria-label="Search" />
                 <button class="btn btn-outline-light" type="submit">
                     <i class="fas fa-search"></i>
                 </button>
             </form>
-
-            <!-- أزرار Dark Mode + اللغة (جهة اليسار) -->
             <ul class="navbar-nav ms-auto align-items-center">
-                <!-- زر Dark Mode -->
                 <li class="nav-item">
                     <a class="nav-link" href="#" title="Toggle Dark Mode" id="themeIcon" onclick="toggleDarkMode()">
                         <i class="fas fa-moon icon-animate" id="darkModeIcon" style="font-size: 24px;"></i>
                     </a>
                 </li>
-
                 <li class="nav-item">
                     <a class="nav-link" asp-controller="Auth" asp-action="Logout" title="Logout">
                         <i class="fas fa-sign-out-alt" style="font-size: 20px; color:red;"></i>
                     </a>
                 </li>
-
                 <!-- زر اللغة -->
                 @* <li class="nav-item">
                     <a class="nav-link" href="#" title="Change Language" onclick="toggleLanguage()">
@@ -70,10 +57,8 @@
                 </li> *@
             </ul>
         </div>
-
     </div>
 </nav>
-
 <script>
     function toggleDarkMode() {
         document.body.classList.toggle('dark-mode');
@@ -88,18 +73,13 @@
             icon.style.color = '#6c757d';
         }
     }, 150);
-
     // إزالة الكلاس بعد انتهاء الأنيميشن
     setTimeout(() => {
         icon.classList.remove("icon-animate");
     }, 400);
-
-
     }
-
     document.addEventListener('DOMContentLoaded', function() {
         const icon = document.querySelector('#darkModeIcon');
-
         // التحقق من التخزين المحلي
         if (localStorage.getItem('darkMode') === 'enabled') {
             document.body.classList.add('dark-mode');
@@ -115,16 +95,13 @@
             }
         }
     });
-
     function createFolder(){
         fetch('/Item/GetParents')
             .then(res => res.json())
             .then(data => {
-
                 let options = data.map(x =>
                     `<option value="${x.id}">${x.name}</option>`
                 ).join('');
-
                 showInputSwal({
                     title: "Create Folder",
                     imageUrl: "/gif/folder.gif",
@@ -134,17 +111,13 @@
                 });
             });
     }
-
         function createFile() {
-
         fetch('/Item/GetParents')
             .then(res => res.json())
             .then(data => {
-
                 let options = data.map(x =>
                     `<option value="${x.id}">${x.name}</option>`
                 ).join('');
-
                 showInputSwal({
                     title: "Create File",
                     imageUrl: "/gif/files.gif",

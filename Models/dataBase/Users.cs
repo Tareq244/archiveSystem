@@ -20,5 +20,6 @@ namespace archiveSystem.Models.dataBase
         [StringLength(100)]
         [Display(Name = "Password")]
         public string Password { get; set; }
+        public virtual ICollection<Attachment> Attachments { get; set; } = new List<Attachment>();
     }
 }
