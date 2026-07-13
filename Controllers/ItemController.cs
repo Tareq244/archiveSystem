@@ -57,6 +57,7 @@ namespace archiveSystem.Controllers
                 SortOrder = 1,             // Folder
                 CreatedAt = DateTime.UtcNow,
                 FilePath = newFolderPath,
+                CreatedBy = CurrentUserName,
                 UserId = CurrentUserId.Value,
             };
 
@@ -73,10 +74,10 @@ namespace archiveSystem.Controllers
 
         #region getParent
         [HttpGet]
-        public IActionResult GetParents()
+        public IActionResult GetParents(int? parentId)
         {
             var parents = _context.Attachments
-                .Where(x => x.TypeId == 1 && !x.IsDeleted)
+                .Where(x => x.ParentId == parentId && x.TypeId == 1 && !x.IsDeleted)
                 .Select(x => new
                 {
                     id = x.AttachmentId,

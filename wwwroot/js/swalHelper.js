@@ -1,4 +1,19 @@
-﻿function showInputSwal(options) {
+﻿function loadFolders(parentId, parentSelect) {
+    fetch(`/Item/GetParents?parentId=${parentId}`)
+        .then(res => res.json())
+        .then(data => {
+            parentSelect.innerHTML =
+                `<option value="">Select Folder</option>`;
+            data.forEach(folder => {
+                parentSelect.innerHTML += `
+                    <option value="${folder.id}">
+                        ${folder.name}
+                    </option>
+                `;
+            });
+        });
+}
+function showInputSwal(options) {
     const overlay = document.createElement('div');
     overlay.className = 'custom-modal-overlay';
     overlay.id = 'folderModalOverlay';
@@ -20,7 +35,7 @@
             <div id="customParentContainer" class="custom-modal-form-group" style="display:none;">
                 <label>Select Parent</label>
                 <select id="customParentSelect" class="custom-modal-input">
-                    ${options.parentOptions || ''}
+                    <option value="">Select Folder</option>
                 </select>
             </div>
             <div class="custom-modal-actions">
@@ -32,8 +47,35 @@
     document.body.appendChild(overlay);
     const typeSelect = document.getElementById('customFolderType');
     const parentContainer = document.getElementById('customParentContainer');
+    const parentSelect = document.getElementById('customParentSelect');
+    parentSelect.addEventListener('change', function () {
+        const parentId = this.value;
+        if (!parentId) return;
+        fetch(`/Item/GetParents?parentId=${parentId}`)
+            .then(response => response.json())
+            .then(data => {
+
+                parentSelect.innerHTML =
+                    `<option value="${parentId}">
+                    Current Folder
+                 </option>`;
+                data.forEach(folder => {
+                    parentSelect.innerHTML += `
+                    <option value="${folder.id}">
+                        ${folder.name}
+                    </option>
+                `;
+                });
+            });
+    });
     typeSelect.addEventListener('change', function () {
-        parentContainer.style.display = (this.value === 'parent') ? 'block' : 'none';
+        if (this.value === 'parent') {
+            parentContainer.style.display = 'block';
+            loadFolders(null, parentSelect);
+        }
+        else {
+            parentContainer.style.display = 'none';
+        }
     });
     document.getElementById('btnSubmitFolder').onclick = function () {
         const name = document.getElementById('customFolderName').value.trim();
