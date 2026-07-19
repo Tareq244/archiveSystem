@@ -1,6 +1,16 @@
 ﻿@{
     Layout = "~/Views/Shared/_Layout.cshtml";
 }
+
+@model List<archiveSystem.Models.dataBase.Attachment>
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div id="folderContentContainer">
+    @await Html.PartialAsync("Partial/_FolderContent", Model)
+</div>
+
 @* @{
     ViewData["Title"] = "Home Page";
 }

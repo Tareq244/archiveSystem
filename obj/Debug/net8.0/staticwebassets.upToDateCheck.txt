@@ -9,6 +9,7 @@ wwwroot\images\bg.jpg
 wwwroot\images\logo.png
 wwwroot\images\logo1.png
 wwwroot\images\logo11.png
+wwwroot\js\folderNav.js
 wwwroot\js\site.js
 wwwroot\js\swalHelper.js
 wwwroot\lib\bootstrap\dist\css\bootstrap-grid.css

@@ -22,10 +22,10 @@
     <partial name="Partial/_Navbar" />
     <div class="d-flex">
         <!-- استدعاء الـ Sidebar Partial -->
-        <partial name="Partial/_Sidebar" model="Model"/>
+        <partial name="Partial/_Sidebar" model="Model" />
 
         <!-- Content -->
-        <div class="flex-grow-1 p-4">
+        <div class="flex-grow-1 p-4" >
             <main role="main" class="colorSec">
                 @RenderBody()
             </main>
@@ -63,6 +63,8 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/folderNav.js" asp-append-version="true"></script>
     <script src="~/js/swalHelper.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     @await RenderSectionAsync("Scripts", required: false)

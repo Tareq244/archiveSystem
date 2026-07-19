@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("archiveSystem")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+287dc3f99f550a6fd849b67c40903ebca7802623")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+eebf3b135eea9777a0740df7257985e0dcf88974")]
 [assembly: System.Reflection.AssemblyProductAttribute("archiveSystem")]
 [assembly: System.Reflection.AssemblyTitleAttribute("archiveSystem")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

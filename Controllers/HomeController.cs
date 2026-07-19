@@ -5,11 +5,12 @@ using System.Diagnostics;
 
 namespace archiveSystem.Controllers
 {
-    public class HomeController : Controller
+    public class HomeController : BaseController
     {
         #region properties
         private readonly ILogger<HomeController> _logger;
         private readonly ApplicationDbContext _context;
+        bool isLoggedIn => HttpContext.Session.GetInt32("UserId") != null;
         #endregion
 
         #region constructors
@@ -54,19 +55,82 @@ namespace archiveSystem.Controllers
         }
         #endregion
 
+        //#region views
+        //public IActionResult Index(int? parentId)
+        //{
+        //    if (!isLoggedIn)
+        //        return RedirectToAction("Index", "Auth");
+
+        //    ViewBag.ParentId = parentId;
+        //    ViewBag.Folders = GetFolderOptions();
+        //    ViewBag.SidebarFolders = GetSidebarFolders();
+
+        //    var folders = GetFolders(parentId);
+            
+        //    return View(folders);
+        //}
+        //#endregion
+
+        //#region ajax get folder content
+        //[HttpGet]
+        //public IActionResult GetFolderContent(int? parentId)
+        //{
+        //    if (!isLoggedIn)
+        //        return Unauthorized();
+
+        //    var folders = GetFolders(parentId);
+        //    ViewBag.ParentId = parentId;
+
+        //    return PartialView("Partial/_FolderContent", folders);
+        //}
+        //#endregion
+
+        #region breadcrumb
+        private List<(int Id, string Name)> GetBreadcrumb(int? parentId)
+        {
+            var crumb = new List<(int Id, string Name)>();
+            var currentId = parentId;
+            while (currentId.HasValue)
+            {
+                var folder = _context.Attachments.Find(currentId.Value);
+                if (folder == null) break;
+                crumb.Insert(0, (folder.AttachmentId, folder.Name));
+                currentId = folder.ParentId;
+            }
+            return crumb;
+        }
+        #endregion
+
         #region views
         public IActionResult Index(int? parentId)
         {
+            if (!isLoggedIn)
+                return RedirectToAction("Index", "Auth");
+
             ViewBag.ParentId = parentId;
+            ViewBag.Breadcrumb = GetBreadcrumb(parentId);
             ViewBag.Folders = GetFolderOptions();
             ViewBag.SidebarFolders = GetSidebarFolders();
 
             var folders = GetFolders(parentId);
-            
             return View(folders);
         }
         #endregion
 
+        #region ajax get folder content
+        [HttpGet]
+        public IActionResult GetFolderContent(int? parentId)
+        {
+            if (!isLoggedIn)
+                return Unauthorized();
+
+            ViewBag.ParentId = parentId;
+            ViewBag.Breadcrumb = GetBreadcrumb(parentId);
+
+            var folders = GetFolders(parentId);
+            return PartialView("Partial/_FolderContent", folders);
+        }
+        #endregion
 
 
         public IActionResult Privacy()

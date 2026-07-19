@@ -88,5 +88,50 @@ namespace archiveSystem.Controllers
             return Json(parents);
         }
         #endregion
+
+//        #region createFile
+//        [HttpPost]
+//            public IActionResult CreateFile(IFormFile file, int? parentId)
+//        {                 if (file == null || file.Length == 0)
+//                {
+//                    TempData["SwalTitle"] = "Error";
+//                    TempData["SwalText"] = "No file selected";
+//                    TempData["SwalImage"] = "/gif/error.gif";
+//                    return RedirectToAction("Index", "Home");
+//                }
+//                string parentPath = "Uploads";
+//                int level = 0;
+//                if (parentId.HasValue)
+//                {
+//                    var parent = _context.Attachments.Find(parentId.Value);
+//                    if (parent != null)
+//                    {
+//                        parentPath = parent.FilePath;
+//                        level = parent.Level + 1;
+//                    }
+//                }
+//                string newFilePath = Path.Combine(parentPath, file.FileName);
+//                string result = FileHelper.SaveFile(_webHostEnvironment, file, newFilePath);
+//                ViewBag.Message = result;
+//                var attachment = new Attachment
+//                {
+//                    Name = file.FileName,
+//                    ParentId = parentId,
+//                    TypeId = 2,
+//                    Level = level,
+//                    SortOrder = 2, 
+//                    CreatedAt = DateTime.UtcNow,
+//                    FilePath = newFilePath,
+//                    CreatedBy = CurrentUserName,
+//                    UserId = CurrentUserId.Value,
+//                };
+//                _context.Attachments.Add(attachment);
+//                _context.SaveChanges();
+//                TempData["SwalTitle"] = "Done";
+//                TempData["SwalText"] = "File added successfully";
+//                TempData["SwalImage"] = "/gif/approve.gif";
+//                return RedirectToAction("Index", "Home");
+//        }
+//#endregion
     }
 }
