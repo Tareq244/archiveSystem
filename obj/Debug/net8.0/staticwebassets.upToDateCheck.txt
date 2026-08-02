@@ -69,6 +69,84 @@ wwwroot\lib\jquery\dist\jquery.js
 wwwroot\lib\jquery\dist\jquery.min.js
 wwwroot\lib\jquery\dist\jquery.min.map
 wwwroot\lib\jquery\LICENSE.txt
+wwwroot\plugin\glightbox\.editorconfig
+wwwroot\plugin\glightbox\.eslintrc.json
+wwwroot\plugin\glightbox\.gitignore
+wwwroot\plugin\glightbox\.lando.yml
+wwwroot\plugin\glightbox\.npmignore
+wwwroot\plugin\glightbox\.prettierignore
+wwwroot\plugin\glightbox\.prettierrc.json
+wwwroot\plugin\glightbox\bower.json
+wwwroot\plugin\glightbox\CHANGELOG.md
+wwwroot\plugin\glightbox\CONTRIBUTING.md
+wwwroot\plugin\glightbox\demo\css\fonts\Gilroy-Bold.woff
+wwwroot\plugin\glightbox\demo\css\fonts\Gilroy-Bold.woff2
+wwwroot\plugin\glightbox\demo\css\fonts\Gilroy-Regular.woff
+wwwroot\plugin\glightbox\demo\css\fonts\Gilroy-Regular.woff2
+wwwroot\plugin\glightbox\demo\css\fonts\Gilroy-RegularItalic.woff
+wwwroot\plugin\glightbox\demo\css\fonts\Gilroy-RegularItalic.woff2
+wwwroot\plugin\glightbox\demo\css\fonts\Gilroy-SemiBold.woff
+wwwroot\plugin\glightbox\demo\css\fonts\Gilroy-SemiBold.woff2
+wwwroot\plugin\glightbox\demo\css\style.css
+wwwroot\plugin\glightbox\demo\img\head.jpg
+wwwroot\plugin\glightbox\demo\img\large\gm1.jpg
+wwwroot\plugin\glightbox\demo\img\large\gm122.jpg
+wwwroot\plugin\glightbox\demo\img\large\gm2.jpg
+wwwroot\plugin\glightbox\demo\img\large\gm3.jpg
+wwwroot\plugin\glightbox\demo\img\large\gm4.jpg
+wwwroot\plugin\glightbox\demo\img\large\gm5.jpg
+wwwroot\plugin\glightbox\demo\img\large\gm6.jpg
+wwwroot\plugin\glightbox\demo\img\large\gm7.jpg
+wwwroot\plugin\glightbox\demo\img\large\gm8.jpg
+wwwroot\plugin\glightbox\demo\img\large\gm9.jpg
+wwwroot\plugin\glightbox\demo\img\small\gm1.jpg
+wwwroot\plugin\glightbox\demo\img\small\gm10.jpg
+wwwroot\plugin\glightbox\demo\img\small\gm11.jpg
+wwwroot\plugin\glightbox\demo\img\small\gm12.jpg
+wwwroot\plugin\glightbox\demo\img\small\gm13.jpg
+wwwroot\plugin\glightbox\demo\img\small\gm14.jpg
+wwwroot\plugin\glightbox\demo\img\small\gm15.jpg
+wwwroot\plugin\glightbox\demo\img\small\gm16.jpg
+wwwroot\plugin\glightbox\demo\img\small\gm2.jpg
+wwwroot\plugin\glightbox\demo\img\small\gm3.jpg
+wwwroot\plugin\glightbox\demo\img\small\gm4.jpg
+wwwroot\plugin\glightbox\demo\img\small\gm5.jpg
+wwwroot\plugin\glightbox\demo\img\small\gm6.jpg
+wwwroot\plugin\glightbox\demo\img\small\gm7.jpg
+wwwroot\plugin\glightbox\demo\img\small\gm8.jpg
+wwwroot\plugin\glightbox\demo\img\small\gm9.jpg
+wwwroot\plugin\glightbox\demo\js\site.js
+wwwroot\plugin\glightbox\demo\js\valde.min.js
+wwwroot\plugin\glightbox\demo\pexels-video-1550080.mp4
+wwwroot\plugin\glightbox\development\jscompiler.js
+wwwroot\plugin\glightbox\development\notifications.js
+wwwroot\plugin\glightbox\development\package.js
+wwwroot\plugin\glightbox\development\postcss.js
+wwwroot\plugin\glightbox\development\watcher.js
+wwwroot\plugin\glightbox\dist\css\glightbox.css
+wwwroot\plugin\glightbox\dist\css\glightbox.min.css
+wwwroot\plugin\glightbox\dist\js\glightbox.js
+wwwroot\plugin\glightbox\dist\js\glightbox.min.js
+wwwroot\plugin\glightbox\index.d.ts
+wwwroot\plugin\glightbox\index.html
+wwwroot\plugin\glightbox\LICENSE.md
+wwwroot\plugin\glightbox\package.json
+wwwroot\plugin\glightbox\README.md
+wwwroot\plugin\glightbox\src\js\.jshintrc
+wwwroot\plugin\glightbox\src\js\core\drag.js
+wwwroot\plugin\glightbox\src\js\core\keyboard-navigation.js
+wwwroot\plugin\glightbox\src\js\core\slide-parser.js
+wwwroot\plugin\glightbox\src\js\core\slide.js
+wwwroot\plugin\glightbox\src\js\core\touch-events.js
+wwwroot\plugin\glightbox\src\js\core\touch-navigation.js
+wwwroot\plugin\glightbox\src\js\core\zoom.js
+wwwroot\plugin\glightbox\src\js\glightbox.js
+wwwroot\plugin\glightbox\src\js\slides\iframe.js
+wwwroot\plugin\glightbox\src\js\slides\image.js
+wwwroot\plugin\glightbox\src\js\slides\inline.js
+wwwroot\plugin\glightbox\src\js\slides\video.js
+wwwroot\plugin\glightbox\src\js\utils\helpers.js
+wwwroot\plugin\glightbox\src\postcss\glightbox.css
 wwwroot\Uploads\0a66a8d0-9578-404d-9382-da3c90064da3_Screenshot 2026-07-28 115138.png
 wwwroot\Uploads\807c493f-1c14-4128-b4a4-70b1f48d56aa_Screenshot (110).png
 wwwroot\Uploads\87960077-7f9b-4949-aebc-79f147ed21e3_Screenshot 2026-07-28 115138.png
@@ -90,3 +168,4 @@ wwwroot\Uploads\reee\725669b0-2662-4c6b-95c3-2ec317ff9292_Screenshot (110).png
 wwwroot\Uploads\rrr\7f12433b-76a8-4bb2-a33e-bc52929ba920_Screenshot (110).png
 wwwroot\Uploads\rrr\95b3c419-fbde-4b1a-972d-cf1b371f1976_Screenshot 2026-07-28 115138.png
 wwwroot\Uploads\rrr\d3b467a6-a023-44b6-9711-89ea908f1109_Screenshot 2026-07-28 115138.png
+wwwroot\Uploads\test\11bf56d5-b6fb-4124-8bdf-9ae3516f7753_Screenshot 2026-07-28 115138.png

@@ -35,7 +35,12 @@
         @foreach (var folder in Model)
         {
             <div class="col-6 col-sm-4 col-md-3 col-lg-2">
-                <a href="#" class="ajax-folder-link text-decoration-none text-dark d-block" data-id="@folder.AttachmentId">
+                @if (folder.Type.TypeName == "Image")
+                {
+                <a href="@folder.FilePath"
+                       class="glightbox text-decoration-none text-dark d-block"
+                       data-gallery="gallery"
+                       data-id="@folder.AttachmentId">
                     <div class="card text-center border-0 shadow-sm h-100 folder-card colorSec">
                         <div class="card-body">
                             <i class="@folder.Type.IconClass @folder.Type.IconColor" style="font-size:2.5rem;"></i>
@@ -43,6 +48,29 @@
                         </div>
                     </div>
                 </a>
+                }
+                else
+                {
+                    <!-- Folder / Other Files -->
+                    <a href="#"
+                       class="@(folder.Type.TypeName == "Folder" ? "ajax-folder-link" : "") text-decoration-none text-dark d-block"
+                       data-id="@folder.AttachmentId">
+
+                        <div class="card text-center border-0 shadow-sm h-100 folder-card colorSec">
+                            <div class="card-body">
+
+                                <i class="@folder.Type.IconClass @folder.Type.IconColor"
+                                   style="font-size:2.5rem;"></i>
+
+                                <div class="mt-2 small fw-semibold text-truncate">
+                                    @folder.Name
+                                </div>
+
+                            </div>
+                        </div>
+
+                    </a>
+                }
             </div>
         }
     </div>

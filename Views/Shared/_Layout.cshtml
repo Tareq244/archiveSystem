@@ -12,6 +12,7 @@
     <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css" rel="stylesheet">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
+    <link href="~/plugin/glightbox/dist/css/glightbox.min.css" rel="stylesheet" />
 </head>
 
 <body>
@@ -44,6 +45,7 @@
     <script src="~/js/folderNav.js" asp-append-version="true"></script>
     <script src="~/js/swalHelper.js"></script>
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/plugin/glightbox/dist/js/glightbox.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 
     @if (TempData["SwalTitle"] != null)
@@ -62,25 +64,15 @@
             });
         </script>
     }
-
-    @* <script>
-        function createFolder() {
-                fetch('/Item/GetParents')
-                    .then(res => res.json())
-                    .then(data => {
-                        let options = data.map(x =>
-                            `<option value="${x.id}">${x.name}</option>`
-                        ).join('');
-                        showInputSwal({
-                            title: "Create Folder",
-                            imageUrl: "/gif/folder.gif",
-                            action: "/Item/CreateFolder",
-                            lableName:"Folder Name",
-                            parentOptions: options,
-                        });
-                    });
-            }
-    </script> *@
+    
+    <script>
+        const lightbox = GLightbox({
+            selector: '.glightbox',
+            closeOnOutsideClick: true,
+            touchNavigation: true,
+            loop: true
+            });
+    </script>
 
 </body>
 
