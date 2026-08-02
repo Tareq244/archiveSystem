@@ -15,9 +15,11 @@
 					<div class="login-wrap p-0">
 						<h3 class="mb-4 text-center">Have an account?</h3>
 					<form asp-controller="Auth" asp-action="auth" method="post">
+
 							<div class="form-group">
 							<input type="text" class="form-control" placeholder="Email" name="Email" required>
 							</div>
+
 							<div class="form-group">
 								<input id="password-field" type="password" class="form-control" placeholder="Password" name="Password" required>
 								<span toggle="#password-field" class="fa fa-fw fa-eye field-icon toggle-password" style="cursor:pointer"></span>
@@ -40,10 +42,12 @@
 							</div>
 						</form>
 						<p class="w-100 text-center">&mdash; if you have any problem contact us &mdash;</p>
+
 						<div class="social d-flex text-center">
 						<a href="#" class="px-2 py-2 mr-md-1 rounded"><i class="fa-solid fa-envelope"></i> Email</a>
 						<a href="#" class="px-2 py-2 ml-md-1 rounded"><i class="fa-solid fa-envelope"></i> Email</a>
 						</div>
+
 					</div>
 				</div>
 			</div>

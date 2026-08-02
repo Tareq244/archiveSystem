@@ -1,6 +1,7 @@
 using archiveSystem.Models;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Rendering;
+using Microsoft.EntityFrameworkCore;
 using System.Diagnostics;
 
 namespace archiveSystem.Controllers
@@ -26,9 +27,8 @@ namespace archiveSystem.Controllers
         private List<archiveSystem.Models.dataBase.Attachment> GetFolders(int? parentId)
         {
             return _context.Attachments
-                .Where(x => x.ParentId == parentId &&
-                            x.TypeId == 1 &&
-                            !x.IsDeleted)
+                .Include(x => x.Type)
+                .Where(x => x.ParentId == parentId && !x.IsDeleted)
                 .ToList();
         }
         #endregion

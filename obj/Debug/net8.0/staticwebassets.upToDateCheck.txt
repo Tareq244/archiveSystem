@@ -69,3 +69,24 @@ wwwroot\lib\jquery\dist\jquery.js
 wwwroot\lib\jquery\dist\jquery.min.js
 wwwroot\lib\jquery\dist\jquery.min.map
 wwwroot\lib\jquery\LICENSE.txt
+wwwroot\Uploads\0a66a8d0-9578-404d-9382-da3c90064da3_Screenshot 2026-07-28 115138.png
+wwwroot\Uploads\807c493f-1c14-4128-b4a4-70b1f48d56aa_Screenshot (110).png
+wwwroot\Uploads\87960077-7f9b-4949-aebc-79f147ed21e3_Screenshot 2026-07-28 115138.png
+wwwroot\Uploads\892112a1-22fe-4c74-b9c5-0a13538691fb_Screenshot (110).png
+wwwroot\Uploads\8fb76e79-5783-4d4d-8518-e8396b924500_Screenshot (110).png
+wwwroot\Uploads\a5c952b2-9490-47f9-85db-ccf99f263999_Screenshot 2026-07-28 115138.png
+wwwroot\Uploads\b4079f58-bcd2-4c59-94c5-eb1ac25e1352_تقرير الانجاز.docx
+wwwroot\Uploads\da6a9470-6f66-49a4-af91-a2f78279ec07_تقرير الانجاز.pdf
+wwwroot\Uploads\e353933b-8f01-4ab4-b14d-7893fc8d83a2_Screenshot 2026-07-28 115138.png
+wwwroot\Uploads\ea49f321-42b2-4f98-83c3-b4cb175f2586_Screenshot 2026-07-28 115138.png
+wwwroot\Uploads\ee230e25-eeac-4bbe-b7cc-907698d19ae4_تقرير الانجاز.docx
+wwwroot\Uploads\Main\16383fa0-1d15-4664-824a-92ca9f47726d_Screenshot 2026-07-28 115138.png
+wwwroot\Uploads\Main\919cc9ec-fbc7-4dca-885e-8658b782b32f_Screenshot 2026-07-28 115138.png
+wwwroot\Uploads\Main\cb533b29-9078-4993-86ba-13cc863dbb9f_Screenshot 2026-07-28 115138.png
+wwwroot\Uploads\Main\f7e19b30-f6d1-4551-a162-2897e40e751b_Screenshot 2026-07-28 115138.png
+wwwroot\Uploads\reee\5031efee-ac88-4aa0-b984-34c2e63b591e_Screenshot 2026-07-28 115138.png
+wwwroot\Uploads\reee\559490ae-61de-47cb-86a3-1f9d885859f4_Screenshot 2026-07-28 115138.png
+wwwroot\Uploads\reee\725669b0-2662-4c6b-95c3-2ec317ff9292_Screenshot (110).png
+wwwroot\Uploads\rrr\7f12433b-76a8-4bb2-a33e-bc52929ba920_Screenshot (110).png
+wwwroot\Uploads\rrr\95b3c419-fbde-4b1a-972d-cf1b371f1976_Screenshot 2026-07-28 115138.png
+wwwroot\Uploads\rrr\d3b467a6-a023-44b6-9711-89ea908f1109_Screenshot 2026-07-28 115138.png

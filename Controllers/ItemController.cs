@@ -5,6 +5,7 @@ using archiveSystem.Models.dataBase;
 using Microsoft.AspNetCore.Hosting;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.EntityFrameworkCore;
+
 namespace archiveSystem.Controllers
 {
     public class ItemController : BaseController
@@ -23,7 +24,22 @@ namespace archiveSystem.Controllers
         }
         #endregion
 
-        
+        #region get type    
+        private int GetFileTypeId(string contentType, string fileName)
+        {
+            if (contentType.StartsWith("folder/"))
+                return 1; //folder
+
+            if (contentType.StartsWith("image/"))
+                return 3; // Image
+
+            if (contentType == "application/pdf" ||
+                fileName.EndsWith(".pdf", StringComparison.OrdinalIgnoreCase))
+                return 4; // Document
+
+            return 2; // File
+        }
+        #endregion
 
         #region CreateFolder
         public IActionResult CreateFolder(string folderName, int? parentId)
@@ -54,7 +70,7 @@ namespace archiveSystem.Controllers
                 ParentId = parentId,
                 TypeId = 1,
                 Level = level,
-                SortOrder = 1,             // Folder
+                SortOrder = 1,
                 CreatedAt = DateTime.UtcNow,
                 FilePath = newFolderPath,
                 CreatedBy = CurrentUserName,
@@ -89,49 +105,69 @@ namespace archiveSystem.Controllers
         }
         #endregion
 
-//        #region createFile
-//        [HttpPost]
-//            public IActionResult CreateFile(IFormFile file, int? parentId)
-//        {                 if (file == null || file.Length == 0)
-//                {
-//                    TempData["SwalTitle"] = "Error";
-//                    TempData["SwalText"] = "No file selected";
-//                    TempData["SwalImage"] = "/gif/error.gif";
-//                    return RedirectToAction("Index", "Home");
-//                }
-//                string parentPath = "Uploads";
-//                int level = 0;
-//                if (parentId.HasValue)
-//                {
-//                    var parent = _context.Attachments.Find(parentId.Value);
-//                    if (parent != null)
-//                    {
-//                        parentPath = parent.FilePath;
-//                        level = parent.Level + 1;
-//                    }
-//                }
-//                string newFilePath = Path.Combine(parentPath, file.FileName);
-//                string result = FileHelper.SaveFile(_webHostEnvironment, file, newFilePath);
-//                ViewBag.Message = result;
-//                var attachment = new Attachment
-//                {
-//                    Name = file.FileName,
-//                    ParentId = parentId,
-//                    TypeId = 2,
-//                    Level = level,
-//                    SortOrder = 2, 
-//                    CreatedAt = DateTime.UtcNow,
-//                    FilePath = newFilePath,
-//                    CreatedBy = CurrentUserName,
-//                    UserId = CurrentUserId.Value,
-//                };
-//                _context.Attachments.Add(attachment);
-//                _context.SaveChanges();
-//                TempData["SwalTitle"] = "Done";
-//                TempData["SwalText"] = "File added successfully";
-//                TempData["SwalImage"] = "/gif/approve.gif";
-//                return RedirectToAction("Index", "Home");
-//        }
-//#endregion
+        #region Upload File
+        [HttpPost]
+        public async Task<IActionResult> UploadFile(IFormFile file, int? parentId, string fileName)
+        {
+            if (file == null || file.Length == 0)
+            {
+                TempData["SwalTitle"] = "Error";
+                TempData["SwalText"] = "Please select a file";
+                TempData["SwalIcon"] = "error";
+                return RedirectToAction("Index", "Home");
+            }
+
+            string finalFileName = string.IsNullOrWhiteSpace(fileName) ? file.FileName : fileName;
+
+            string parentPath = "Uploads";
+            int level = 0;
+
+            if (parentId.HasValue)
+            {
+                var parent = await _context.Attachments.FindAsync(parentId.Value);
+                if (parent != null)
+                {
+                    parentPath = parent.FilePath;
+                    level = parent.Level + 1;
+                }
+            }
+
+            string relativePath = await FolderHelper.UploadFileAsync(file, _webHostEnvironment, parentPath);
+
+            int typeId = GetFileTypeId(file.ContentType, file.FileName);
+
+            var attachment = new Attachment
+            {
+                Name = finalFileName,
+                ParentId = parentId,
+                TypeId = typeId,
+                Level = level,
+                SortOrder = 1,
+                CreatedAt = DateTime.UtcNow,
+                FilePath = relativePath,
+                FileExtension = Path.GetExtension(file.FileName),
+                FileSize = file.Length,
+                CreatedBy = CurrentUserName,
+                UserId = CurrentUserId.Value,
+            };
+
+            _context.Attachments.Add(attachment);
+            await _context.SaveChangesAsync();
+
+            TempData["SwalTitle"] = "Done";
+            TempData["SwalText"] = $"File '{file.FileName}' uploaded successfully!";
+            TempData["SwalImage"] = "/gif/approve.gif";
+
+            //return RedirectToAction("Index", "Home");
+
+            return Json(new
+            {
+                success = true,
+                message = $"File '{finalFileName}' uploaded successfully!",
+                data = attachment
+            });
+        }
+        #endregion
+
     }
 }

@@ -12,8 +12,8 @@ using archiveSystem.Models;
 namespace archiveSystem.Migrations
 {
     [DbContext(typeof(ApplicationDbContext))]
-    [Migration("20260713074342_FixUserRelation")]
-    partial class FixUserRelation
+    [Migration("20260728060057_InitialCreate")]
+    partial class InitialCreate
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -222,7 +222,7 @@ namespace archiveSystem.Migrations
                         new
                         {
                             UserId = 1,
-                            CreatedAt = new DateTime(2026, 7, 13, 7, 43, 41, 186, DateTimeKind.Utc).AddTicks(6055),
+                            CreatedAt = new DateTime(2026, 7, 28, 6, 0, 57, 322, DateTimeKind.Utc).AddTicks(8856),
                             Email = "admin@example.com",
                             Firstname = "Admin",
                             IsDeleted = false,

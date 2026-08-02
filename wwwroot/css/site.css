@@ -57,9 +57,12 @@ body{
   background-color: var(--seconde-bg);
   color: var(--body-text);
 }
-
-select{
-  cursor: pointer;
+.colorSec {
+    background-color: var(--seconde-bg);
+    color: var(--body-text);
+}
+select {
+    cursor: pointer;
 }
 
 button,
@@ -122,7 +125,7 @@ li:hover{
 }
 
  .mySwal {
-    width: 20%;
+    width: 40%;
     border-radius: 20px;
     padding: 28px;
     background-color: var(--seconde-bg);

@@ -24,5 +24,32 @@ namespace archiveSystem.Helpers
             }
         }
         #endregion
+
+        #region Upload File
+        public static async Task<string> UploadFileAsync(IFormFile file, IWebHostEnvironment webHostEnvironment, string folderPath)
+        {
+            if (file == null || file.Length == 0)
+                throw new ArgumentException("File is empty");
+
+            string uploadsFolder = Path.Combine(webHostEnvironment.WebRootPath, folderPath);
+
+            if (!Directory.Exists(uploadsFolder))
+                Directory.CreateDirectory(uploadsFolder);
+
+            string uniqueFileName = $"{Guid.NewGuid()}_{file.FileName}";
+            string filePath = Path.Combine(uploadsFolder, uniqueFileName);
+
+            using (var fileStream = new FileStream(filePath, FileMode.Create))
+            {
+                await file.CopyToAsync(fileStream);
+            }
+
+            // إرجاع المسار النسبي (للحفظ في قاعدة البيانات)
+            return Path.Combine(folderPath, uniqueFileName).Replace("\\", "/");
+        }
+        #endregion
+
     }
+
+
 }

@@ -76,29 +76,8 @@ namespace archiveSystem.Models
                 entity.HasKey(e => e.TypeId);
                 entity.Property(e => e.TypeName).IsRequired().HasMaxLength(50);
                 entity.Property(e => e.IconClass).HasMaxLength(50);
-
-                // Seed default types
-                entity.HasData(
-                    new Models.dataBase.Type { TypeId = 1, TypeName = "Folder", IconClass = "fa-folder" },
-                    new Models.dataBase.Type { TypeId = 2, TypeName = "File", IconClass = "fa-file" },
-                    new Models.dataBase.Type { TypeId = 3, TypeName = "Image", IconClass = "fa-image" },
-                    new Models.dataBase.Type { TypeId = 4, TypeName = "Document", IconClass = "fa-file-pdf" }
-                );
+                entity.Property(e => e.IconColor).HasMaxLength(50);
             });
-
-            // Seed admin user (optional)
-            modelBuilder.Entity<Users>().HasData(
-                new Users
-                {
-                    UserId = 1,
-                    Firstname = "Admin",
-                    Lastname = "User",
-                    Email = "admin@example.com",
-                    Password = "admin123", // In production, hash this!
-                    CreatedAt = DateTime.UtcNow,
-                    IsDeleted = false
-                }
-            );
         }
     }
 }

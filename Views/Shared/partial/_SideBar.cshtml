@@ -40,6 +40,7 @@
                     }
                 </div>
             </div>
+
         </li>
         <li class="nav-item">
             <a class="nav-link text-white rounded-3" href="#">
@@ -80,13 +81,3 @@
     </div>
 </div>
 </div>
-<script>
-    function updateTime() {
-    const now = new Date();
-
-    document.getElementById("liveTime").textContent =
-        now.toLocaleDateString() + " " + now.toLocaleTimeString();
-}
-updateTime();
-setInterval(updateTime, 1000);
-</script>

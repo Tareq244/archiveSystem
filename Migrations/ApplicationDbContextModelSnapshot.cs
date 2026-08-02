@@ -104,7 +104,7 @@ namespace archiveSystem.Migrations
 
                     b.HasIndex("ParentId", "TypeId", "IsDeleted");
 
-                    b.ToTable("Attachments");
+                    b.ToTable("Attachments", (string)null);
                 });
 
             modelBuilder.Entity("archiveSystem.Models.dataBase.Type", b =>
@@ -127,7 +127,7 @@ namespace archiveSystem.Migrations
 
                     b.HasKey("TypeId");
 
-                    b.ToTable("Types");
+                    b.ToTable("Types", (string)null);
 
                     b.HasData(
                         new
@@ -213,13 +213,13 @@ namespace archiveSystem.Migrations
                     b.HasIndex("Email")
                         .IsUnique();
 
-                    b.ToTable("Users");
+                    b.ToTable("Users", (string)null);
 
                     b.HasData(
                         new
                         {
                             UserId = 1,
-                            CreatedAt = new DateTime(2026, 7, 13, 7, 43, 41, 186, DateTimeKind.Utc).AddTicks(6055),
+                            CreatedAt = new DateTime(2026, 7, 28, 6, 0, 57, 322, DateTimeKind.Utc).AddTicks(8856),
                             Email = "admin@example.com",
                             Firstname = "Admin",
                             IsDeleted = false,

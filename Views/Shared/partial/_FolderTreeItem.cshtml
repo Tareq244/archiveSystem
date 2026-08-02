@@ -1,14 +1,11 @@
 @using archiveSystem.Models.dataBase;
 @model (List<Attachment> Folders, int? ParentId)
-
 @{
     var children = Model.Folders
     .Where(x => x.ParentId == Model.ParentId)
     .OrderBy(x => x.CreatedAt)
     .ToList();
 }
-
-
 @if(children.Any())
 {
     <ul class="list-unstyled @(Model.ParentId == null ? "" : "ms-3")">
