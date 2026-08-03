@@ -239,3 +239,51 @@ a[aria-expanded="true"] .arrow {
     transform: scale(1.15) rotate(5deg);
     filter: drop-shadow(0 5px 10px rgba(0,0,0,.3));
 }
+
+/* --- هيكل الصفحة الأساسي --- */
+html, body {
+    height: 100%;
+    margin: 0;
+}
+
+/* الحاوية الرئيسية التي تجمع القائمة والمحتوى */
+.main-container {
+    display: table;
+    width: 100%;
+    height: 100%; 
+    table-layout: fixed;
+}
+
+/* القائمة الجانبية (العمود الأول) */
+.sidebar-wrapper {
+    display: table-cell;
+    width: 250px; /* العرض الثابت للقائمة */
+    vertical-align: top;
+    background-color: var(--primary-bg);
+    
+}
+
+/* المحتوى الرئيسي + الفوتر (العمود الثاني) */
+.content-area {
+    display: table-cell;
+    vertical-align: top;
+    height: 100%;
+    background-color: var(--seconde-bg);
+}
+
+/* حاوية المحتوى الداخلي (ليتمدد ويدفع الفوتر للأسفل) */
+.content-inner-wrapper {
+    display: flex;
+    flex-direction: column;
+    min-height: 100%;
+}
+
+    /* دفع الفوتر للأسفل دائماً */
+    .content-inner-wrapper main {
+        flex: 1;
+    }
+
+footer {
+    flex-shrink: 0;
+    width: 100%;
+}

@@ -1,4 +1,11 @@
-﻿<!DOCTYPE html>
+﻿@using archiveSystem.Models.dataBase
+@{
+    var folders = ViewBag.SidebarFolders as List<Attachment> ?? new List<Attachment>();
+    var userName = Context.Session.GetString("Username") ?? "Guest";
+}
+
+<!DOCTYPE html>
+
 <html lang="en">
 
 <head>
@@ -16,26 +23,166 @@
 </head>
 
 <body>
-    <partial name="Partial/_Navbar" />
-    <div class="d-flex">
-        <partial name="Partial/_Sidebar" model="Model" />
+    <nav class="navbar navbar-expand-lg border-bottom shadow-sm px-4 colorPrim" style="box-shadow: 0 4px 15px rgba(0,0,0,0.9);">
+        <div class="container-fluid">
+            <a class="navbar-brand logo-hover" href="https://gs1jo.org.jo/" target="blank">
+                <img src="~/images/logo1.png" alt="GS1" width="55" height="50" />
+            </a>
+            <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
+                    aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+            <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
+                
+                <ul class="navbar-nav me-auto align-items-center" style="font-size: 20px;">
 
-        <div class="flex-grow-1 p-4" >
-            <main role="main" class="colorSec">
-                @RenderBody()
-            </main>
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" onclick="createFolder()">
+                            <i class="fas fa-folder-plus text-success"></i>
+                        </a>
+                    </li>
+
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" title="Upload File" onclick="createFile()">
+                            <i class="fas fa-cloud-upload-alt" style="color: #007bff;"></i>
+                        </a>
+                    </li>
+
+                </ul>
+                <form class="d-flex mx-auto" role="search" style="flex: 0 0 40%;">
+                    <input class="form-control me-2" type="search" placeholder="Search for files..." aria-label="Search" />
+                    <button class="btn btn-outline-light" type="submit">
+                        <i class="fas fa-search"></i>
+                    </button>
+                </form>
+                <ul class="navbar-nav ms-auto align-items-center">
+                    <li class="nav-item">
+                        <a class="nav-link" href="#" title="Toggle Dark Mode" id="themeIcon" onclick="toggleDarkMode()">
+                            <i class="fas fa-moon icon-animate" id="darkModeIcon" style="font-size: 24px;"></i>
+                        </a>
+                    </li>
+
+
+                    <div class="dropdown">
+                        <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
+                           data-bs-toggle="dropdown">
+                            <img src="https:github.com/mdo.png" width="42" height="42" class="rounded-circle me-2">
+                        </a>
+                        <ul class="dropdown-menu dropdown-menu-dark">
+                            <div class="p-1 border-bottom border-light border-opacity-25">
+                                <h6>@userName</h6>
+                            </div>
+                            <li><a class="dropdown-item" href="#">Profile</a></li>
+                            <li><a class="dropdown-item" href="#">Settings</a></li>
+                            <li>
+                                <hr class="dropdown-divider">
+                            </li>
+                            <li>
+                                <a class="nav-link" asp-controller="Auth" asp-action="Logout" title="Logout">
+                                    <i class="fas fa-sign-out-alt " style="font-size: 20px; color:red;"></i> <span class="text-danger">Logout</span>
+                                </a>
+                            </li>
+                        </ul>
+                    </div>
+
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+
+    <div class="main-container">
+
+
+        <div class="sidebar-wrapper">
+            <div class="colorPrim overflow-hidden d-flex flex-column shadow-lg" style="width:250px;">
+                <div class="p-4 border-bottom border-light border-opacity-25">
+                    <h4 class="fw-bold mb-0">@userName</h4>
+                    <small class="text-white-50" id="liveTime"></small>
+                </div>
+                <ul class="nav nav-pills flex-column gap-2 p-3">
+                    <li class="nav-item">
+                        <a class="nav-link active rounded-3 d-flex align-items-center" href="#">
+                            <i class="bi bi-house-door me-3"></i>
+                            Home
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white rounded-3 d-flex justify-content-between align-items-center"
+                           data-bs-toggle="collapse" href="#documents">
+
+                            <span>
+                                <i class="bi bi-folder2-open me-3"></i>
+                                Documents
+                            </span>
+
+                            <i class="bi bi-chevron-right small arrow"></i>
+
+                        </a>
+                        <div class="collapse mt-2" id="documents">
+                            <div class="d-grid gap-1 ms-2">
+                                @if (folders.Any())
+                                {
+                                    @await Html.PartialAsync("Partial/_FolderTreeItem", (Folders: folders, ParentId: (int?)null))
+                                }
+                                else
+                                {
+                                    <small class="text-white-50 ms-2">No folders</small>
+                                }
+                            </div>
+                        </div>
+
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white rounded-3" href="#">
+                            <i class="bi bi-people me-3"></i>
+                            Users
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link text-white rounded-3" href="#">
+                            <i class="bi bi-gear me-3"></i>
+                            Settings
+                        </a>
+                    </li>
+                </ul>
+
+            </div>
+
+        </div>
+
+
+        <div class="content-area">
+
+            <div class="content-inner-wrapper p-4">
+
+                <main role="main" class="colorSec">
+                    @RenderBody()
+                </main>
+                
+            </div>
+            
         </div>
 
     </div>
 
-    <footer class="border-top footer text-muted">
-        
-        <aside>
-            @await Html.PartialAsync("Partial/_Footer")
-        </aside>
+    <footer class="border-top text-muted" style="border: none;">
+        <footer>
+            <div class="p-3 d-sm-flex justify-content-center justify-content-sm-between colorPrim"
+                 style="width: 100%; box-shadow: 0 4px 15px rgba(0,0,0,0.9);">
 
+                <span class="float-none d-block text-center text-sm-left d-sm-inline-block">
+                    © 2026 GS1. All rights reserved
+                </span>
+
+                <a class="text-decoration-none d-block d-sm-inline text-center fw-bold text-white" href="https://gs1jo.org.jo/about/OurStaff"
+                   target="_blank">
+                    Developed by GS1 Team
+                </a>
+
+            </div>
+        </footer>
     </footer>
-
 
     <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
@@ -65,6 +212,7 @@
         </script>
     }
     
+
     <script>
         const lightbox = GLightbox({
             selector: '.glightbox',

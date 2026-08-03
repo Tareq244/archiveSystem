@@ -82,3 +82,10 @@ function createFile() {
             });
         });
 }
+
+const lightbox = GLightbox({
+    selector: '.glightbox',
+    closeOnOutsideClick: true,
+    touchNavigation: true,
+    loop: true
+});
