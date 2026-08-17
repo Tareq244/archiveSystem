@@ -20,9 +20,13 @@
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/animate.css/4.1.1/animate.min.css" />
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.7.2/css/all.min.css">
     <link href="~/plugin/glightbox/dist/css/glightbox.min.css" rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.contextMenu.min.css">
 </head>
 
 <body>
+
+    <div class="context-menu-one">
+       
     <nav class="navbar navbar-expand-lg border-bottom shadow-sm px-4 colorPrim" style="box-shadow: 0 4px 15px rgba(0,0,0,0.9);">
         <div class="container-fluid">
             <a class="navbar-brand logo-hover" href="https://gs1jo.org.jo/" target="blank">
@@ -31,11 +35,11 @@
             <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target=".navbar-collapse"
                     aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
                 <span class="navbar-toggler-icon"></span>
+                
             </button>
             <div class="navbar-collapse collapse d-sm-inline-flex justify-content-between">
                 
                 <ul class="navbar-nav me-auto align-items-center" style="font-size: 20px;">
-
                     <li class="nav-item">
                         <a class="nav-link" href="#" onclick="createFolder()">
                             <i class="fas fa-folder-plus text-success"></i>
@@ -49,8 +53,8 @@
                     </li>
 
                 </ul>
-                <form class="d-flex mx-auto" role="search" style="flex: 0 0 40%;">
-                    <input class="form-control me-2" type="search" placeholder="Search for files..." aria-label="Search" />
+                <form class=" d-flex mx-auto" role="search" style="flex: 0 0 40%;">
+                    <input class="form-control me-2" type="search" placeholder="Search for files..." aria-label="Search" id="searchInput" />
                     <button class="btn btn-outline-light" type="submit">
                         <i class="fas fa-search"></i>
                     </button>
@@ -66,7 +70,7 @@
                     <div class="dropdown">
                         <a href="#" class="d-flex align-items-center text-white text-decoration-none dropdown-toggle"
                            data-bs-toggle="dropdown">
-                            <img src="https:github.com/mdo.png" width="42" height="42" class="rounded-circle me-2">
+                            <img src="https://github.com/mdo.png" width="42" height="42" class="rounded-circle me-2">
                         </a>
                         <ul class="dropdown-menu dropdown-menu-dark">
                             <div class="p-1 border-bottom border-light border-opacity-25">
@@ -95,7 +99,7 @@
 
 
         <div class="sidebar-wrapper">
-            <div class="colorPrim overflow-hidden d-flex flex-column shadow-lg" style="width:250px;">
+            <div class="colorPrim overflow-hidden d-flex flex-column shadow-lg" style="width:250px">
                 <div class="p-4 border-bottom border-light border-opacity-25">
                     <h4 class="fw-bold mb-0">@userName</h4>
                     <small class="text-white-50" id="liveTime"></small>
@@ -184,14 +188,19 @@
         </footer>
     </footer>
 
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    </div>
+    <!-- <script src="https:cdnjs.cloudflare.com/ajax/libs/jquery/3.3.1/jquery.min.js"></script> -->
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.contextMenu.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery-contextmenu/2.7.1/jquery.ui.position.js"></script>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
-    <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
     <script src="~/js/folderNav.js" asp-append-version="true"></script>
     <script src="~/js/swalHelper.js"></script>
-    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script src="~/js/rightClick.js"></script>
     <script src="~/plugin/glightbox/dist/js/glightbox.min.js"></script>
     @await RenderSectionAsync("Scripts", required: false)
 
@@ -220,6 +229,36 @@
             touchNavigation: true,
             loop: true
             });
+    </script>
+
+
+    <script>
+        function initGlightbox() {
+            if (window.glightboxInstance) {
+                window.glightboxInstance.destroy();
+            }
+
+            window.glightboxInstance = GLightbox({
+                selector: '.glightbox',
+                closeOnOutsideClick: true,
+                touchNavigation: true,
+                loop: true,
+                zoomable: true,
+                draggable: true
+            });
+        }
+
+        $(document).ready(function() {
+            initGlightbox();
+        });
+
+        $(document).ajaxComplete(function() {
+            initGlightbox();
+        });
+
+        window.addEventListener('popstate', function() {
+            setTimeout(initGlightbox, 100);
+        });
     </script>
 
 </body>

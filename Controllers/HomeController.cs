@@ -33,7 +33,7 @@ namespace archiveSystem.Controllers
         }
         #endregion
 
-
+        #region GetFolderOptions
         private List<SelectListItem> GetFolderOptions()
         {
             return _context.Attachments
@@ -45,6 +45,7 @@ namespace archiveSystem.Controllers
                 })
                 .ToList();
         }
+        #endregion
 
         #region get all folders
         private List<archiveSystem.Models.dataBase.Attachment> GetSidebarFolders()
@@ -54,36 +55,6 @@ namespace archiveSystem.Controllers
                 .ToList();
         }
         #endregion
-
-        //#region views
-        //public IActionResult Index(int? parentId)
-        //{
-        //    if (!isLoggedIn)
-        //        return RedirectToAction("Index", "Auth");
-
-        //    ViewBag.ParentId = parentId;
-        //    ViewBag.Folders = GetFolderOptions();
-        //    ViewBag.SidebarFolders = GetSidebarFolders();
-
-        //    var folders = GetFolders(parentId);
-            
-        //    return View(folders);
-        //}
-        //#endregion
-
-        //#region ajax get folder content
-        //[HttpGet]
-        //public IActionResult GetFolderContent(int? parentId)
-        //{
-        //    if (!isLoggedIn)
-        //        return Unauthorized();
-
-        //    var folders = GetFolders(parentId);
-        //    ViewBag.ParentId = parentId;
-
-        //    return PartialView("Partial/_FolderContent", folders);
-        //}
-        //#endregion
 
         #region breadcrumb
         private List<(int Id, string Name)> GetBreadcrumb(int? parentId)
@@ -132,16 +103,49 @@ namespace archiveSystem.Controllers
         }
         #endregion
 
-
+        #region privacy view
         public IActionResult Privacy()
         {
             return View();
         }
+        #endregion
 
+        #region error view
         [ResponseCache(Duration = 0, Location = ResponseCacheLocation.None, NoStore = true)]
         public IActionResult Error()
         {
             return View(new ErrorViewModel { RequestId = Activity.Current?.Id ?? HttpContext.TraceIdentifier });
         }
+        #endregion
+
+        //#region views
+        //public IActionResult Index(int? parentId)
+        //{
+        //    if (!isLoggedIn)
+        //        return RedirectToAction("Index", "Auth");
+
+        //    ViewBag.ParentId = parentId;
+        //    ViewBag.Folders = GetFolderOptions();
+        //    ViewBag.SidebarFolders = GetSidebarFolders();
+
+        //    var folders = GetFolders(parentId);
+
+        //    return View(folders);
+        //}
+        //#endregion
+
+        //#region ajax get folder content
+        //[HttpGet]
+        //public IActionResult GetFolderContent(int? parentId)
+        //{
+        //    if (!isLoggedIn)
+        //        return Unauthorized();
+
+        //    var folders = GetFolders(parentId);
+        //    ViewBag.ParentId = parentId;
+
+        //    return PartialView("Partial/_FolderContent", folders);
+        //}
+        //#endregion
     }
 }

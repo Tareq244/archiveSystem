@@ -1,4 +1,5 @@
-﻿@model List<archiveSystem.Models.dataBase.Attachment>
+﻿﻿@using System.Linq
+@model List<archiveSystem.Models.dataBase.Attachment>
 @{
     int? parentId = ViewBag.ParentId as int?;
     var breadcrumb = ViewBag.Breadcrumb as List<(int Id, string Name)> ?? new List<(int Id, string Name)>();
@@ -9,7 +10,7 @@
 <nav aria-label="breadcrumb" class="mb-3">
     <ol class="breadcrumb mb-0">
         <li class="breadcrumb-item">
-            <a href="#" class="ajax-folder-link" data-id="">
+            <a href="" class="ajax-folder-link" data-id="">
                 <i class="bi bi-house-door"></i> Home
             </a>
         </li>
@@ -31,44 +32,51 @@
 
 @if (Model != null && Model.Any())
 {
-    <div class="row g-3">
+    <div class="row g-3" id="itemsContainer">
         @foreach (var folder in Model)
         {
-            <div class="col-6 col-sm-4 col-md-3 col-lg-2">
-                @if (folder.Type.TypeName == "Image")
+            var isFolder = folder.Type.TypeName == "Folder";
+            var isImage = folder.Type.TypeId == 3;
+            
+            <div class="col-6 col-sm-4 col-md-3 col-lg-2 item-card-wrapper"
+                 data-id="@folder.AttachmentId"
+                 data-type="@(isFolder ? "folder" : "file")"
+                 data-name="@folder.Name">
+                
+                @if (isImage)
                 {
                     <a href="@("/" + folder.FilePath)"
                        class="glightbox text-decoration-none text-dark d-block"
                        data-gallery="gallery"
                        data-id="@folder.AttachmentId">
-                    <div class="card text-center border-0 shadow-sm h-100 folder-card colorSec">
+                        <div class="card text-center border-0 shadow-sm h-100 folder-card colorSec">
+                            <div class="card-body">
+                                <i class="@folder.Type.IconClass @folder.Type.IconColor" style="font-size:2.5rem;"></i>
+                                <div class="mt-2 small fw-semibold text-truncate">@folder.Name</div>
+                            </div>
+                        </div>
+                    </a>
+                }
+                else if (isFolder)
+                {
+                    <div class="card text-center border-0 shadow-sm h-100 folder-card colorSec folder-item">
                         <div class="card-body">
                             <i class="@folder.Type.IconClass @folder.Type.IconColor" style="font-size:2.5rem;"></i>
                             <div class="mt-2 small fw-semibold text-truncate">@folder.Name</div>
                         </div>
                     </div>
-                </a>
                 }
                 else
                 {
-                    <!-- Folder / Other Files -->
                     <a href="#"
-                       class="@(folder.Type.TypeName == "Folder" ? "ajax-folder-link" : "") text-decoration-none text-dark d-block"
+                       class="text-decoration-none text-dark d-block"
                        data-id="@folder.AttachmentId">
-
                         <div class="card text-center border-0 shadow-sm h-100 folder-card colorSec">
                             <div class="card-body">
-
-                                <i class="@folder.Type.IconClass @folder.Type.IconColor"
-                                   style="font-size:2.5rem;"></i>
-
-                                <div class="mt-2 small fw-semibold text-truncate">
-                                    @folder.Name
-                                </div>
-
+                                <i class="@folder.Type.IconClass @folder.Type.IconColor" style="font-size:2.5rem;"></i>
+                                <div class="mt-2 small fw-semibold text-truncate">@folder.Name</div>
                             </div>
                         </div>
-
                     </a>
                 }
             </div>

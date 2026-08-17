@@ -1,4 +1,4 @@
-﻿/*!
+﻿﻿ /*!
  * Bootstrap v4.3.1 (https://getbootstrap.com/)
  * Copyright 2011-2019 The Bootstrap Authors
  * Copyright 2011-2019 Twitter, Inc.
@@ -229,6 +229,7 @@ label {
 
 button {
     border-radius: 0;
+    cursor: pointer;
 }
 
     button:focus {

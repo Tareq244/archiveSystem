@@ -21,9 +21,11 @@ button.accept-policy[b-6ij3oj21o4] {
 }
 
 .footer[b-6ij3oj21o4] {
-  position: absolute;
-  bottom: 0;
-  width: 100%;
-  white-space: nowrap;
-  line-height: 60px;
+    position: absolute;
+    bottom: 0;
+    margin-bottom: 0;
+    width: 100%;
+    white-space: nowrap;
+    line-height: 60px;
+    flex-shrink: 0;
 }
